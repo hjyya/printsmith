@@ -153,6 +153,8 @@ By default under `<input dir>/<name>_printsmith/`:
 | `plan.json` | Machine-readable decisions and inspection metrics |
 | `slice/plate_1.gcode` | Slice output for inspection or preview |
 
+The `plan.json` / `report.md` files under `examples/` are real run records; the matching `.3mf` files are generated artifacts and are not checked in. To reproduce one, run `python -m printsmith build ...` on a model from `tests/models/`.
+
 ## 🧰 Portability
 
 Pure standard library, no pip, Python 3.7+. This layout is the simplest:

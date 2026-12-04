@@ -22,6 +22,7 @@ output/
 tests/_e2e/
 slice/
 _canon/
+examples/**/*.3mf
 
 # Backups created by the in-place workflow
 *.bak

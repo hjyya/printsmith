@@ -1,6 +1,6 @@
 {
-  "source": "F:\\orcaslicer-mcp\\OrcaSlicer-2.4.2\\build\\Snapmaker_Orca\\resources\\handy_models\\Stanford_Bunny.3mf",
-  "output": "F:\\orcaslicer-mcp\\printsmith\\examples\\Bunny_override\\Bunny_fine.3mf",
+  "source": "<Orca resources>/handy_models/Stanford_Bunny.3mf",
+  "output": "examples/Bunny_override/Bunny_fine.3mf",
   "plan": {
     "material": "PLA",
     "mode": "balanced",

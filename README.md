@@ -153,6 +153,8 @@ python -m printsmith build part.3mf \
 | `plan.json` | 机器可读的完整决策与体检指标 |
 | `slice/plate_1.gcode` | 试切片产物（可核对或直接预览） |
 
+`examples/` 里的 `plan.json` / `report.md` 是真实跑出来的记录；对应的 `.3mf` 属于生成物，没有入库。想复现的话，用 `tests/models/` 里的测试模型跑一次 `python -m printsmith build ...` 即可。
+
 ## 🧰 换一台电脑
 
 纯标准库、无 pip 依赖，Python 3.7+ 即可。把本仓库和 Orca 放成这样最省事：

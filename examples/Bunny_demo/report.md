@@ -1,6 +1,6 @@
 # 打印方案 · Stanford_Bunny.3mf
 
-- 输出文件：`F:\orcaslicer-mcp\printsmith\examples\Bunny_demo\Bunny_tuned.3mf`（已内嵌完整打印配置，用 Snapmaker Orca 打开即可切片打印）
+- 输出文件：`examples/Bunny_demo/Bunny_tuned.3mf`（已内嵌完整打印配置，用 Snapmaker Orca 打开即可切片打印）
 - 材料：**PLA**　策略：**balanced**
 - 基线配置：Snapmaker U1 (0.4 nozzle) + 0.20mm Standard @Snapmaker U1 (0.4 nozzle) + Generic PLA @U1 0.4 nozzle（解析内置预设）
 - 试切片验证：**通过**　预计耗材 **99.04 g**　预计时间 **4h 0m 45s**
