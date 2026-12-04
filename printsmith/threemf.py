@@ -132,14 +132,19 @@ def rotation_z(deg: float) -> Matrix:
 class Mesh:
     vertices: List[Vec3] = field(default_factory=list)
     triangles: List[Tuple[int, int, int]] = field(default_factory=list)
+    # Orca stores multi-colour / MMU painting as a ``paint_color`` attribute on each
+    # <triangle>.  Keep it as a parallel list so all existing ``for a, b, c in
+    # mesh.triangles`` call sites stay valid; an empty list means an unpainted mesh.
+    paint_colors: List[Optional[str]] = field(default_factory=list)
 
     def __len__(self) -> int:
         return len(self.triangles)
 
     def transformed(self, m: Matrix) -> "Mesh":
         if m == IDENTITY:
-            return Mesh(self.vertices, self.triangles)
-        return Mesh([mat_apply(m, v) for v in self.vertices], self.triangles)
+            return Mesh(self.vertices, self.triangles, self.paint_colors)
+        return Mesh([mat_apply(m, v) for v in self.vertices], self.triangles,
+                    self.paint_colors)
 
     def bbox(self) -> Tuple[Vec3, Vec3]:
         if not self.vertices:
@@ -235,6 +240,7 @@ class ModelObject:
             off = len(out.vertices)
             out.vertices.extend(part.vertices)
             out.triangles.extend((a + off, b + off, c + off) for a, b, c in part.triangles)
+            out.paint_colors.extend(part.paint_colors or [None] * len(part.triangles))
         return out
 
     def all_world_meshes(self, instance: int = 0) -> List[Mesh]:
@@ -256,6 +262,9 @@ class Project3MF:
     plates: List[Plate] = field(default_factory=list)
     project_settings: Dict[str, Any] = field(default_factory=dict)
     metadata: Dict[str, str] = field(default_factory=dict)
+    # Original preview images.  Re-rendering them in pure Python loses the per-triangle
+    # paint colours, which makes a three-colour project look single-colour in Orca.
+    thumbnails: Dict[str, bytes] = field(default_factory=dict)
     source_path: str = ""
     had_settings: bool = False
     had_project_config: bool = False
@@ -308,8 +317,11 @@ def _attr(el: ET.Element, name: str) -> Optional[str]:
 
 def _merge_meshes(a: Mesh, b: Mesh) -> Mesh:
     offset = len(a.vertices)
+    colors_a = a.paint_colors or [None] * len(a.triangles)
+    colors_b = b.paint_colors or [None] * len(b.triangles)
     return Mesh(a.vertices + b.vertices,
-                a.triangles + [(i + offset, j + offset, k + offset) for i, j, k in b.triangles])
+                a.triangles + [(i + offset, j + offset, k + offset) for i, j, k in b.triangles],
+                colors_a + colors_b)
 
 
 def _collect_model_parts(zf: "zipfile.ZipFile", names: set, main_name: str) -> Dict[str, Dict[str, Any]]:
@@ -396,6 +408,12 @@ def read_3mf(path: str) -> Project3MF:
             model_name = candidates[0]
         with zf.open(model_name) as fh:
             model_root = ET.parse(fh).getroot()
+        for n in names:
+            if n.startswith("Metadata/") and n.lower().endswith(".png"):
+                try:
+                    proj.thumbnails[n] = zf.read(n)
+                except (KeyError, OSError):
+                    pass
         settings_root = None
         if "Metadata/model_settings.config" in names:
             with zf.open("Metadata/model_settings.config") as fh:
@@ -522,6 +540,7 @@ def read_3mf(path: str) -> Project3MF:
 def _read_mesh(mesh_el: ET.Element) -> Mesh:
     verts: List[Vec3] = []
     tris: List[Tuple[int, int, int]] = []
+    colors: List[Optional[str]] = []
     v_el = _find(mesh_el, "vertices")
     if v_el is not None:
         for v in _findall(v_el, "vertex"):
@@ -530,7 +549,8 @@ def _read_mesh(mesh_el: ET.Element) -> Mesh:
     if t_el is not None:
         for t in _findall(t_el, "triangle"):
             tris.append((int(t.get("v1", 0)), int(t.get("v2", 0)), int(t.get("v3", 0))))
-    return Mesh(verts, tris)
+            colors.append(t.get("paint_color"))
+    return Mesh(verts, tris, colors)
 
 
 # ------------------------------------------------------------------ 3mf writer
@@ -594,8 +614,11 @@ def write_3mf(proj: Project3MF, path: str, *, app_name: str = "Snapmaker_Orca-2.
             model_parts.append("".join(buf))
             model_parts.append('    </vertices>\n    <triangles>\n')
             buf = []
-            for a, b, c in vol.mesh.triangles:
-                buf.append(f'     <triangle v1="{a}" v2="{b}" v3="{c}"/>\n')
+            colors = vol.mesh.paint_colors
+            for i, (a, b, c) in enumerate(vol.mesh.triangles):
+                paint = colors[i] if i < len(colors) else None
+                extra = f' paint_color="{_esc(paint)}"' if paint is not None else ""
+                buf.append(f'     <triangle v1="{a}" v2="{b}" v3="{c}"{extra}/>\n')
             model_parts.append("".join(buf))
             model_parts.append('    </triangles>\n   </mesh>\n  </object>\n')
         model_parts.append(f'  <object id="{parent_ids[obj.id]}" type="model">\n   <components>\n')
@@ -630,10 +653,22 @@ def write_3mf(proj: Project3MF, path: str, *, app_name: str = "Snapmaker_Orca-2.
     plates = proj.plates or [Plate(index=0, instances=[(o.id, i) for o in proj.objects for i in range(len(o.instances))])]
     thumbnails: Dict[str, bytes] = {}
     if write_thumbnails:
+        # Reuse the project's original previews byte-for-byte.  Our own renderer is
+        # monochrome, so re-rendering a painted model would make it look single-colour
+        # in the Orca plater even though all paint_color data survived.
+        for name, blob in proj.thumbnails.items():
+            if name.startswith("Metadata/") and name.lower().endswith(".png"):
+                thumbnails[name] = blob
+
         from .render import render_top_view
 
         for plate in plates:
             n = plate.index + 1
+            wanted = [pattern % n for pattern in
+                      ("Metadata/plate_%d.png", "Metadata/plate_no_light_%d.png",
+                       "Metadata/top_%d.png", "Metadata/pick_%d.png")]
+            if all(name in thumbnails for name in wanted):
+                continue
             meshes = []
             for oid, inst in plate.instances:
                 obj = proj.object_by_id(oid)
@@ -643,9 +678,8 @@ def write_3mf(proj: Project3MF, path: str, *, app_name: str = "Snapmaker_Orca-2.
             if not meshes:
                 meshes = [o.world_mesh(0) for o in proj.objects]
             png = render_top_view(meshes)
-            for pattern in ("Metadata/plate_%d.png", "Metadata/plate_no_light_%d.png",
-                            "Metadata/top_%d.png", "Metadata/pick_%d.png"):
-                thumbnails[pattern % n] = png
+            for name in wanted:
+                thumbnails.setdefault(name, png)
 
     ident = 1
     for plate in plates:
@@ -714,9 +748,14 @@ def weld_mesh(mesh: Mesh, eps: float = 5) -> Mesh:
             seen[key] = idx
             verts.append(v)
         remap.append(idx)
-    tris = [(remap[a], remap[b], remap[c]) for a, b, c in mesh.triangles
-            if remap[a] != remap[b] and remap[b] != remap[c] and remap[a] != remap[c]]
-    return Mesh(verts, tris)
+    tris, colors = [], []
+    colors_in = mesh.paint_colors or [None] * len(mesh.triangles)
+    for i, (a, b, c) in enumerate(mesh.triangles):
+        if remap[a] == remap[b] or remap[b] == remap[c] or remap[a] == remap[c]:
+            continue
+        tris.append((remap[a], remap[b], remap[c]))
+        colors.append(colors_in[i] if i < len(colors_in) else None)
+    return Mesh(verts, tris, colors)
 
 
 def read_stl(path: str) -> List[Mesh]:

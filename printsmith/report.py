@@ -15,6 +15,7 @@ from typing import Any, Dict, List, Optional
 
 from .analyze import ObjectAnalysis
 from .planner import Plan
+from .schema import truthy
 
 _SECTIONS = [
     ("支撑", ("support", "tree_support")),
@@ -88,7 +89,7 @@ def render_markdown(
     lines.append("## 二、结论：要不要加支撑、怎么加")
     lines.append("")
     total_crit = sum(a.overhang_area_critical for a in analyses)
-    if plan.print_settings.get("enable_support"):
+    if truthy(plan.print_settings.get("enable_support")):
         stype = plan.print_settings.get("support_type", "")
         kind = "树状（有机）支撑" if str(stype).startswith("tree") else "普通支撑"
         lines.append(f"- **要加**，用{kind}。全盘需要托住的悬空面积约 {total_crit:.0f} mm²。")

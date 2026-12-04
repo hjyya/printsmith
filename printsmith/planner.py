@@ -382,14 +382,20 @@ def make_plan(
 
     # ---------------------------------------------------------------- 8. multi-tool
     real_filaments = max(1, len(set(t.upper() for t in ftypes)))
-    if real_filaments <= 1:
-        plan.set("enable_prime_tower", False, "print",
-                 "U1 四个独立挤出机、单材料打印不存在换料清洗：关掉擦料塔，直接省下几克料和几十秒",
-                 schema=schema)
+    # Same material in several colours still switches nozzles; the residual filament in
+    # the nozzle has to be wiped or colours bleed into each other.  Counting only
+    # material types used to turn the purge tower off on every multicolour PETG print.
+    colours = [str(c).strip().upper() for c in (base.get("filament_colour") or []) if str(c).strip()]
+    distinct_colours = len(set(colours))
+    multi_colour = max(real_filaments, distinct_colours) > 1
+    if multi_colour:
+        tower_reason = (f"{distinct_colours} 种颜色/材料需要擦料塔做换色清洗，"
+                        "同时防止喷嘴长时间待机渗料")
     else:
-        plan.set("enable_prime_tower", True, "print",
-                 f"{real_filaments} 种材料需要用擦料塔做换色清洗，同时防止喷嘴长时间待机渗料",
-                 schema=schema)
+        tower_reason = ("U1 四个独立挤出机、单材料打印不存在换料清洗："
+                        "关掉擦料塔，直接省下几克料和几十秒")
+    plan.set("enable_prime_tower", multi_colour, "print", tower_reason, schema=schema)
+    if multi_colour:
         plan.set("flush_multiplier", 0.7, "print",
                  "U1 每个头独立供料，换色只需清喷嘴残料，清洗系数 0.7 即可，省料不混色",
                  schema=schema)

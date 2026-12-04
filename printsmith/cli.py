@@ -10,7 +10,7 @@ from typing import List, Optional
 
 from . import __version__, batch, pipeline, report, threemf, verify
 from .profiles import PresetLibrary
-from .schema import ParamSchema
+from .schema import ParamSchema, truthy
 
 
 def _add_common(p: argparse.ArgumentParser) -> None:
@@ -373,8 +373,10 @@ def _print_build_summary(res) -> None:
     if res.plan:
         p = res.plan
         print(f"  材料：{p.material}　策略：{p.mode}　决策 {len(p.decisions)} 项")
-        sup = "开" if p.print_settings.get("enable_support") else "关"
-        print(f"  支撑：{sup} ({p.print_settings.get('support_type', '-')})"
+        on = truthy(p.print_settings.get("enable_support"))
+        sup = "开" if on else "关"
+        stype = p.print_settings.get("support_type", "-") if on else "-"
+        print(f"  支撑：{sup} ({stype})"
               f"　brim：{p.print_settings.get('brim_width')}mm"
               f"　墙数：{p.print_settings.get('wall_loops')}"
               f"　填充：{p.print_settings.get('sparse_infill_density')}"

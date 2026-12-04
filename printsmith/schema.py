@@ -191,6 +191,16 @@ def _as_bool(value: Any) -> bool:
     return s in ("1", "true", "yes", "on")
 
 
+def truthy(value: Any) -> bool:
+    """Interpret an Orca config value as a boolean.
+
+    Orca writes booleans as the strings ``'0'`` / ``'1'`` in its JSON config.  Plain
+    Python truthiness treats ``'0'`` as *true*, which makes a disabled feature look
+    enabled in summaries and reports.
+    """
+    return _as_bool(value)
+
+
 def _as_number(key: str, value: Any, cast, opt: Dict[str, Any]):
     try:
         if isinstance(value, str):
