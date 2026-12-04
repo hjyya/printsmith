@@ -1,0 +1,367 @@
+{
+  "source": "F:\\orcaslicer-mcp\\OrcaSlicer-2.4.2\\build\\Snapmaker_Orca\\resources\\handy_models\\Stanford_Bunny.3mf",
+  "output": "F:\\orcaslicer-mcp\\printsmith\\examples\\Bunny_override\\Bunny_fine.3mf",
+  "plan": {
+    "material": "PLA",
+    "mode": "balanced",
+    "print_settings": {
+      "enable_support": true,
+      "support_type": "tree(auto)",
+      "support_threshold_angle": 45,
+      "support_top_z_distance": 0.2,
+      "support_bottom_z_distance": 0.2,
+      "support_object_xy_distance": 0.5,
+      "support_base_pattern_spacing": 3.0,
+      "support_interface_top_layers": 2,
+      "support_interface_pattern": "rectilinear",
+      "support_remove_small_overhang": true,
+      "tree_support_branch_angle": 40,
+      "tree_support_branch_diameter": 2.0,
+      "tree_support_tip_diameter": 0.8,
+      "tree_support_wall_count": 1,
+      "tree_support_auto_brim": true,
+      "brim_type": "auto_brim",
+      "brim_width": 5,
+      "brim_object_gap": 0.1,
+      "wall_loops": "4",
+      "top_shell_layers": 7,
+      "bottom_shell_layers": 5,
+      "ensure_vertical_shell_thickness": "ensure_moderate",
+      "sparse_infill_density": "10%",
+      "sparse_infill_pattern": "grid",
+      "top_surface_pattern": "monotonic",
+      "internal_solid_infill_pattern": "monotonicline",
+      "only_one_wall_top": false,
+      "overhang_2_4_speed": 50.0,
+      "overhang_1_4_speed": 0,
+      "bridge_speed": 45.0,
+      "slow_down_for_layer_cooling": true,
+      "slow_down_layer_time": 8,
+      "enable_prime_tower": false,
+      "elefant_foot_compensation": 0.15,
+      "initial_layer_speed": 50.0,
+      "initial_layer_acceleration": 500,
+      "layer_height": "0.12",
+      "outer_wall_speed": [
+        "80.0",
+        "80.0"
+      ]
+    },
+    "object_settings": {},
+    "decisions": [
+      {
+        "key": "enable_support",
+        "value": true,
+        "scope": "object",
+        "reason": "检测到 2194mm² 悬空朝下面积（共 2238mm² 朝下面），需要支撑才能成型",
+        "confidence": "high"
+      },
+      {
+        "key": "support_type",
+        "value": "tree(auto)",
+        "scope": "object",
+        "reason": "悬垂分散、以局部岛状为主：树状支撑接触点少、用料少、好拆，且不占用模型周围的走道；单材料 PLA 场景尤其划算",
+        "confidence": "high"
+      },
+      {
+        "key": "support_threshold_angle",
+        "value": 45,
+        "scope": "object",
+        "reason": "PLA 的悬垂临界角按 45°：超过这个角度的面自身能桥接成型",
+        "confidence": "high"
+      },
+      {
+        "key": "support_top_z_distance",
+        "value": 0.2,
+        "scope": "object",
+        "reason": "支撑顶面与模型留 0.20mm 间隙：PLA 下这个距离既能托住平面，又能用手掰断",
+        "confidence": "high"
+      },
+      {
+        "key": "support_bottom_z_distance",
+        "value": 0.2,
+        "scope": "object",
+        "reason": "底部同样留 0.2mm，热床侧不粘死",
+        "confidence": "high"
+      },
+      {
+        "key": "support_object_xy_distance",
+        "value": 0.5,
+        "scope": "object",
+        "reason": "支撑与模型侧壁留 0.50mm，避免粘壁影响外观",
+        "confidence": "high"
+      },
+      {
+        "key": "support_base_pattern_spacing",
+        "value": 3.0,
+        "scope": "object",
+        "reason": "支撑主体间距 3.0mm（越疏越省料、越好拆，但托举力下降）",
+        "confidence": "high"
+      },
+      {
+        "key": "support_interface_top_layers",
+        "value": 2,
+        "scope": "object",
+        "reason": "顶面 2 层致密接口：既保证悬垂底面质量，又不会和模型熔成一体",
+        "confidence": "high"
+      },
+      {
+        "key": "support_interface_pattern",
+        "value": "rectilinear",
+        "scope": "object",
+        "reason": "接口层用直线：与模型底面的走线方向错开，最容易分离",
+        "confidence": "high"
+      },
+      {
+        "key": "support_remove_small_overhang",
+        "value": true,
+        "scope": "object",
+        "reason": "自动忽略细碎悬垂，减少难清理的小支撑柱",
+        "confidence": "high"
+      },
+      {
+        "key": "tree_support_branch_angle",
+        "value": 40,
+        "scope": "object",
+        "reason": "树枝与竖直方向夹角 40°：足够自适应又不至于横生",
+        "confidence": "high"
+      },
+      {
+        "key": "tree_support_branch_diameter",
+        "value": 2.0,
+        "scope": "object",
+        "reason": "树枝主干 2.0mm：U1 高速移动下不会晃倒",
+        "confidence": "high"
+      },
+      {
+        "key": "tree_support_tip_diameter",
+        "value": 0.8,
+        "scope": "object",
+        "reason": "接触尖端 0.8mm，拆下来只留小凸点",
+        "confidence": "high"
+      },
+      {
+        "key": "tree_support_wall_count",
+        "value": 1,
+        "scope": "object",
+        "reason": "支撑本身只走 1 圈墙：内部填充即可承力，省料",
+        "confidence": "high"
+      },
+      {
+        "key": "tree_support_auto_brim",
+        "value": true,
+        "scope": "object",
+        "reason": "树状支撑自动加小底座，防止高支撑被喷嘴带倒",
+        "confidence": "high"
+      },
+      {
+        "key": "brim_type",
+        "value": "auto_brim",
+        "scope": "object",
+        "reason": "交给 Orca 按每个对象的外形自动决定 brim 走向，避免手工画错的边角",
+        "confidence": "high"
+      },
+      {
+        "key": "brim_width",
+        "value": 5,
+        "scope": "object",
+        "reason": "PLA 的经验起步宽度 5mm",
+        "confidence": "high"
+      },
+      {
+        "key": "brim_object_gap",
+        "value": 0.1,
+        "scope": "object",
+        "reason": "brim 与模型留 0.10mm 缝隙：贴得越紧越难撕，这个距离既连得住又好剥",
+        "confidence": "high"
+      },
+      {
+        "key": "top_shell_layers",
+        "value": 7,
+        "scope": "region",
+        "reason": "7 层顶壳 ≈ 0.84mm，避免顶面透出填充纹",
+        "confidence": "high"
+      },
+      {
+        "key": "bottom_shell_layers",
+        "value": 5,
+        "scope": "region",
+        "reason": "5 层底壳 ≈ 0.60mm，兼顾底面质量与用料",
+        "confidence": "high"
+      },
+      {
+        "key": "ensure_vertical_shell_thickness",
+        "value": "ensure_moderate",
+        "scope": "region",
+        "reason": "保证竖直薄壁处有连续外壳，避免出现只有填充的薄弱截面",
+        "confidence": "high"
+      },
+      {
+        "key": "sparse_infill_density",
+        "value": "10%",
+        "scope": "region",
+        "reason": "大体积件（354cm³）：降到 10% grid，省料优先",
+        "confidence": "high"
+      },
+      {
+        "key": "sparse_infill_pattern",
+        "value": "grid",
+        "scope": "region",
+        "reason": "填充图案跟随上面的策略（grid=最快直线，gyroid=各向同性）",
+        "confidence": "high"
+      },
+      {
+        "key": "top_surface_pattern",
+        "value": "monotonic",
+        "scope": "region",
+        "reason": "顶面单向走线，消除来回走线留下的接缝",
+        "confidence": "high"
+      },
+      {
+        "key": "internal_solid_infill_pattern",
+        "value": "monotonicline",
+        "scope": "region",
+        "reason": "内部实心层同向走线，减少过挤出与刮擦",
+        "confidence": "high"
+      },
+      {
+        "key": "only_one_wall_top",
+        "value": false,
+        "scope": "region",
+        "reason": "顶面保留完整外壳，防止顶面塌陷出坑",
+        "confidence": "high"
+      },
+      {
+        "key": "overhang_2_4_speed",
+        "value": 50.0,
+        "scope": "region",
+        "reason": "悬垂程度 25~50% 的墙段降到 50mm/s：先冷却再走下一层，减少下垂（0 表示沿用原墙速）",
+        "confidence": "high"
+      },
+      {
+        "key": "overhang_1_4_speed",
+        "value": 0,
+        "scope": "region",
+        "reason": "0~25% 轻微悬垂不降速（0 = 沿用原墙速）：这一段几乎不影响成型，降速只会拖时间",
+        "confidence": "high"
+      },
+      {
+        "key": "bridge_speed",
+        "value": 45.0,
+        "scope": "region",
+        "reason": "桥接走线 45mm/s：太快断丝、太慢下垂",
+        "confidence": "high"
+      },
+      {
+        "key": "slow_down_for_layer_cooling",
+        "value": true,
+        "scope": "print",
+        "reason": "小面积层自动延长冷却，PLA 悬垂/尖角才不会糊",
+        "confidence": "high"
+      },
+      {
+        "key": "slow_down_layer_time",
+        "value": 8,
+        "scope": "print",
+        "reason": "层时间不足 8s 就降速，给冷却风扇留时间",
+        "confidence": "high"
+      },
+      {
+        "key": "enable_prime_tower",
+        "value": false,
+        "scope": "print",
+        "reason": "U1 四个独立挤出机、单材料打印不存在换料清洗：关掉擦料塔，直接省下几克料和几十秒",
+        "confidence": "high"
+      },
+      {
+        "key": "elefant_foot_compensation",
+        "value": 0.15,
+        "scope": "print",
+        "reason": "首层补偿：抵消热床边缘外扩，保证贴床面尺寸准确",
+        "confidence": "high"
+      },
+      {
+        "key": "initial_layer_speed",
+        "value": 50.0,
+        "scope": "print",
+        "reason": "首层 50mm/s 左右，兼顾附着与效率",
+        "confidence": "high"
+      },
+      {
+        "key": "initial_layer_acceleration",
+        "value": 500,
+        "scope": "object",
+        "reason": "首层低加速度，减少首层被拖动的风险",
+        "confidence": "high"
+      },
+      {
+        "key": "layer_height",
+        "value": "0.12",
+        "scope": "print",
+        "reason": "你/Agent 明确指定，优先级高于自动决策",
+        "confidence": "high"
+      },
+      {
+        "key": "outer_wall_speed",
+        "value": [
+          "80.0",
+          "80.0"
+        ],
+        "scope": "print",
+        "reason": "你/Agent 明确指定，优先级高于自动决策",
+        "confidence": "high"
+      },
+      {
+        "key": "wall_loops",
+        "value": "4",
+        "scope": "print",
+        "reason": "你/Agent 明确指定，优先级高于自动决策",
+        "confidence": "high"
+      }
+    ],
+    "warnings": [],
+    "notes": [
+      "整盘：1 个对象，总体积 353.8cm³，最大高度 118mm"
+    ]
+  },
+  "objects": [
+    {
+      "name": "Orca Stanford Bunny",
+      "size_mm": [
+        120.0,
+        92.126,
+        118.425
+      ],
+      "volume_cm3": 353.783,
+      "bed_contact_mm2": 3615.0,
+      "footprint_mm2": 7888.7,
+      "overhang_mm2": 2237.6,
+      "overhang_critical_mm2": 2194.4,
+      "bridge_count": 0,
+      "bridge_mm2": 0.0,
+      "tipping_angle_deg": 41.9,
+      "aspect_ratio": 0.99,
+      "min_wall_mm": 28.67,
+      "shell_count": 1,
+      "hollow_ratio": 0.27,
+      "warnings": []
+    }
+  ],
+  "slice": {
+    "ok": true,
+    "error": "",
+    "stats": {
+      "print_time": "6h 32m 15s",
+      "filament_g": 110.78,
+      "filament_mm": 37143.73,
+      "filament_cm3": 89.34,
+      "layers": 985
+    },
+    "seconds": 28.68,
+    "config_mismatches": []
+  },
+  "python": "printsmith",
+  "filaments": [
+    "Generic PLA @U1 0.4 nozzle"
+  ]
+}

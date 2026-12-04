@@ -1,0 +1,58 @@
+name: Bug 报告 / Bug report
+description: 输出不对、报错、参数没生效、切片失败
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请不要在公开 Issue 中粘贴凭据或私有模型。
+        Thanks! Please do not paste credentials or private models in a public issue.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么 / What happened
+      description: 现象、报错全文（可折叠）
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果 / Expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      description: 完整命令或 GUI 操作顺序，以及可提供的模型文件名
+      placeholder: |
+        python -m printsmith build part.3mf --set wall_loops=5
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: printsmith 版本 / Version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: 环境 / Environment
+      description: OS、Python 版本、Orca 版本
+      placeholder: "Windows 11, Python 3.13, Snapmaker Orca 2.4.2"
+    validations:
+      required: true
+
+  - type: textarea
+    id: config
+    attributes:
+      label: 参数回读 / Config read-back
+      description: 若有 G-code CONFIG_BLOCK 或 report.md 片段，请贴上

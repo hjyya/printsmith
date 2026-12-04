@@ -1,0 +1,8458 @@
+{
+ "_meta": {
+  "generator": "printsmith/tools/gen_schema.py",
+  "source_hpp": "src/libslic3r/PrintConfig.hpp",
+  "source_cpp": "src/libslic3r/PrintConfig.cpp",
+  "split_opsupscan": null,
+  "count": 829,
+  "scopes": [
+   "object",
+   "print",
+   "region",
+   "sla"
+  ]
+ },
+ "options": {
+  "absolute_correction": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "default": 0.0,
+   "mode": "comAdvanced",
+   "label": ""
+  },
+  "accel_to_decel_enable": {
+   "type": "bools",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "Enable accel_to_decel"
+  },
+  "accel_to_decel_factor": {
+   "type": "percents",
+   "scope": [
+    "print"
+   ],
+   "min": 1.0,
+   "max": 100.0,
+   "default": [
+    "50."
+   ],
+   "mode": "comAdvanced",
+   "label": "accel_to_decel"
+  },
+  "activate_air_filtration": {
+   "type": "bools",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "e"
+   ],
+   "mode": "comSimple",
+   "label": "Activate air filtration"
+  },
+  "activate_chamber_temp_control": {
+   "type": "bools",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "e"
+   ],
+   "mode": "comSimple",
+   "label": "Activate temperature control"
+  },
+  "adaptive_bed_mesh_margin": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "Mesh margin"
+  },
+  "adaptive_layer_height": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": 0,
+   "label": "Adaptive layer height",
+   "category": "Quality"
+  },
+  "adaptive_pressure_advance": {
+   "type": "bools",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "Enable adaptive pressure advance (beta)"
+  },
+  "adaptive_pressure_advance_bridges": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "max": 2.0,
+   "default": [
+    "0.0"
+   ],
+   "mode": "comAdvanced",
+   "label": "Pressure advance for bridges"
+  },
+  "adaptive_pressure_advance_model": {
+   "type": "strings",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "0,0,0\\n0,0,0"
+   ],
+   "mode": "comAdvanced",
+   "label": "Adaptive pressure advance measurements (beta)"
+  },
+  "adaptive_pressure_advance_overhangs": {
+   "type": "bools",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "Enable adaptive pressure advance for overhangs (beta)"
+  },
+  "additional_cooling_fan_speed": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "default": [
+    "0"
+   ],
+   "mode": "comSimple",
+   "label": "Fan speed"
+  },
+  "align_infill_direction_to_model": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Align infill direction to model",
+   "category": "Strength"
+  },
+  "align_xy": {
+   "type": "point",
+   "scope": [],
+   "default": null,
+   "label": "Align XY"
+  },
+  "allow_multicolor_oneplate": {
+   "type": "bool",
+   "scope": [],
+   "default": true,
+   "label": "Allow multiple colors on one plate"
+  },
+  "allow_newer_file": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "Allow 3mf with newer version to be sliced"
+  },
+  "allow_rotations": {
+   "type": "bool",
+   "scope": [],
+   "default": true,
+   "label": "Allow rotation when arranging"
+  },
+  "alternate_extra_wall": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Alternate extra wall",
+   "category": "Strength"
+  },
+  "area_fill": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 50.0,
+   "mode": "comAdvanced",
+   "label": ""
+  },
+  "arrange": {
+   "type": "int",
+   "scope": [],
+   "default": 0,
+   "label": "Arrange Options"
+  },
+  "assemble": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "Assemble"
+  },
+  "autosave": {
+   "type": "string",
+   "scope": [],
+   "label": "Autosave"
+  },
+  "auxiliary_fan": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Auxiliary part cooling fan"
+  },
+  "avoid_extrusion_cali_region": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "Avoid extrusion calibrate region when arranging"
+  },
+  "bbl_bed_temperature_gcode": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ]
+  },
+  "bbl_calib_mark_logo": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": true,
+   "mode": "comAdvanced",
+   "label": "Show auto-calibration marks"
+  },
+  "bbl_use_printhost": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Use 3rd-party print host"
+  },
+  "bed_custom_model": {
+   "type": "string",
+   "scope": [
+    "print"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Bed custom model"
+  },
+  "bed_custom_texture": {
+   "type": "string",
+   "scope": [
+    "print"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Bed custom texture"
+  },
+  "bed_exclude_area": {
+   "type": "points",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "e",
+    "2",
+    "0",
+    "0"
+   ],
+   "mode": "comAdvanced",
+   "label": "Bed exclude area"
+  },
+  "bed_mesh_max": {
+   "type": "point",
+   "scope": [
+    "print"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Bed mesh max"
+  },
+  "bed_mesh_min": {
+   "type": "point",
+   "scope": [
+    "print"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Bed mesh min"
+  },
+  "bed_mesh_probe_distance": {
+   "type": "point",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Probe point distance"
+  },
+  "before_layer_change_gcode": {
+   "type": "string",
+   "scope": [
+    "print"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Before layer change G-code"
+  },
+  "best_object_pos": {
+   "type": "point",
+   "scope": [
+    "print"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Best object position"
+  },
+  "bottle_cost": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 0.0,
+   "label": ""
+  },
+  "bottle_volume": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 50.0,
+   "default": 1000.0,
+   "label": ""
+  },
+  "bottle_weight": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 1.0,
+   "label": ""
+  },
+  "bottom_color_penetration_layers": {
+   "type": "int",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": 3,
+   "label": "Bottom paint penetration layers",
+   "category": "Strength"
+  },
+  "bottom_shell_layers": {
+   "type": "int",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": 3,
+   "label": "Bottom shell layers",
+   "category": "Strength"
+  },
+  "bottom_shell_thickness": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": 0.0,
+   "label": "Bottom shell thickness",
+   "category": "Strength"
+  },
+  "bottom_solid_infill_flow_ratio": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 2.0,
+   "default": 1,
+   "mode": "comAdvanced",
+   "label": "Bottom surface flow ratio",
+   "category": "Advanced"
+  },
+  "bottom_surface_density": {
+   "type": "percent",
+   "scope": [
+    "region"
+   ],
+   "min": 10.0,
+   "max": 100.0,
+   "default": 100,
+   "label": "Bottom surface density",
+   "category": "Strength"
+  },
+  "bottom_surface_pattern": {
+   "type": "enum",
+   "scope": [
+    "region"
+   ],
+   "default": null,
+   "label": "Bottom surface pattern",
+   "category": "Strength",
+   "enum": [
+    "monotonic",
+    "monotonicline",
+    "rectilinear",
+    "alignedrectilinear",
+    "concentric",
+    "hilbertcurve",
+    "archimedeanchords",
+    "octagramspiral"
+   ]
+  },
+  "bridge_acceleration": {
+   "type": "floats_or_percents",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": [
+    "e",
+    "e",
+    "50.",
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "Bridge"
+  },
+  "bridge_angle": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": 0.0,
+   "mode": "comAdvanced",
+   "label": "External bridge infill direction",
+   "category": "Strength"
+  },
+  "bridge_density": {
+   "type": "percent",
+   "scope": [
+    "region"
+   ],
+   "min": 10.0,
+   "max": 120.0,
+   "default": 100,
+   "mode": "comAdvanced",
+   "label": "External bridge density",
+   "category": "Strength"
+  },
+  "bridge_flow": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 2.0,
+   "default": 1,
+   "mode": "comAdvanced",
+   "label": "Bridge flow ratio",
+   "category": "Quality"
+  },
+  "bridge_no_support": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Don't support bridges",
+   "category": "Support"
+  },
+  "bridge_speed": {
+   "type": "floats",
+   "scope": [
+    "region"
+   ],
+   "min": 1.0,
+   "default": [
+    "25."
+   ],
+   "mode": "comAdvanced",
+   "label": "External",
+   "category": "Speed"
+  },
+  "brim_ears": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Brim ears",
+   "category": "Support"
+  },
+  "brim_ears_detection_length": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": 1,
+   "mode": "comAdvanced",
+   "label": "Brim ear detection radius",
+   "category": "Support"
+  },
+  "brim_ears_max_angle": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "max": 180.0,
+   "default": 125,
+   "mode": "comAdvanced",
+   "label": "Brim ear max angle",
+   "category": "Support"
+  },
+  "brim_object_gap": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "max": 2.0,
+   "default": 0.0,
+   "mode": "comAdvanced",
+   "label": "Brim-object gap",
+   "category": "Support"
+  },
+  "brim_type": {
+   "type": "enum",
+   "scope": [
+    "object"
+   ],
+   "enum": [
+    "auto_brim",
+    "brim_ears",
+    "painted",
+    "outer_only",
+    "inner_only",
+    "outer_and_inner",
+    "no_brim"
+   ],
+   "default": null,
+   "mode": "comSimple",
+   "label": "Brim type",
+   "category": "Support"
+  },
+  "brim_width": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "default": 0.0,
+   "mode": "comSimple",
+   "label": "Brim width",
+   "category": "Support"
+  },
+  "calib_flowrate_topinfill_special_order": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": false,
+   "mode": "comDevelop"
+  },
+  "center": {
+   "type": "point",
+   "scope": [],
+   "default": null,
+   "label": "Center"
+  },
+  "chamber_temperature": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "0"
+   ],
+   "label": "Chamber temperature"
+  },
+  "change_extrusion_role_gcode": {
+   "type": "string",
+   "scope": [
+    "print"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Change extrusion role G-code"
+  },
+  "change_filament_gcode": {
+   "type": "string",
+   "scope": [
+    "print"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Change filament G-code"
+  },
+  "clone_objects": {
+   "type": "ints",
+   "scope": [],
+   "default": null,
+   "label": "Clone Objects"
+  },
+  "close_fan_the_first_x_layers": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 1000.0,
+   "default": [
+    "1"
+   ],
+   "mode": "comSimple",
+   "label": "No cooling for the first"
+  },
+  "compatible_machine_expression_group": {
+   "type": "strings",
+   "scope": [],
+   "default": null
+  },
+  "compatible_printers": {
+   "type": "strings",
+   "scope": [],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Select printers"
+  },
+  "compatible_printers_condition": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Condition"
+  },
+  "compatible_prints": {
+   "type": "strings",
+   "scope": [],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Select profiles"
+  },
+  "compatible_prints_condition": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Condition"
+  },
+  "compatible_process_expression_group": {
+   "type": "strings",
+   "scope": [],
+   "default": null
+  },
+  "complete_print_exhaust_fan_speed": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "default": [
+    "80"
+   ],
+   "mode": "comSimple",
+   "label": "Fan speed"
+  },
+  "config_compatibility": {
+   "type": "enum",
+   "scope": [],
+   "enum": [
+    "disable",
+    "enable",
+    "enable_silent"
+   ],
+   "default": null,
+   "label": "Forward-compatibility rule when loading configurations from config files and project files (3MF, AMF)."
+  },
+  "convert_unit": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "Convert Unit"
+  },
+  "cool_plate_temp": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 300.0,
+   "default": [
+    "35"
+   ],
+   "label": "Other layers"
+  },
+  "cool_plate_temp_initial_layer": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 120.0,
+   "default": [
+    "35"
+   ],
+   "label": "Initial layer"
+  },
+  "cooling_perimeter_transition_distance": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 50.0,
+   "default": [
+    "10.0"
+   ],
+   "mode": "comDevelop",
+   "label": "Perimeter transition distance"
+  },
+  "cooling_slowdown_logic": {
+   "type": "enums",
+   "scope": [
+    "print"
+   ],
+   "enum": [
+    "uniform_cooling",
+    "consistent_surface"
+   ],
+   "default": [],
+   "mode": "comDevelop",
+   "label": "Cooling slowdown logic"
+  },
+  "cooling_tube_length": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 5.0,
+   "mode": "comAdvanced",
+   "label": "Cooling tube length"
+  },
+  "cooling_tube_retraction": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 91.5,
+   "mode": "comAdvanced",
+   "label": "Cooling tube position"
+  },
+  "copy": {
+   "type": "int",
+   "scope": [],
+   "min": 1.0,
+   "default": 1,
+   "label": "Copy"
+  },
+  "counterbore_hole_bridging": {
+   "type": "enum",
+   "scope": [
+    "region"
+   ],
+   "enum": [
+    "none",
+    "partiallybridge",
+    "sacrificiallayer"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Bridge counterbore holes",
+   "category": "Quality"
+  },
+  "curr_bed_type": {
+   "type": "enum",
+   "scope": [
+    "print"
+   ],
+   "enum": [
+    "Cool Plate",
+    "Engineering Plate",
+    "High Temp Plate",
+    "Textured PEI Plate",
+    "Textured Cool Plate",
+    "Supertack Plate"
+   ],
+   "default": null,
+   "mode": "comSimple",
+   "label": "Bed type"
+  },
+  "current_extruder": {
+   "type": "int",
+   "scope": [],
+   "label": "Current extruder"
+  },
+  "current_object_idx": {
+   "type": "int",
+   "scope": [],
+   "label": "Current object index"
+  },
+  "cut": {
+   "type": "float",
+   "scope": [],
+   "default": 0,
+   "label": "Cut"
+  },
+  "cut_grid": {
+   "type": "float",
+   "scope": [],
+   "default": null,
+   "label": "Cut"
+  },
+  "cut_x": {
+   "type": "float",
+   "scope": [],
+   "default": 0,
+   "label": "Cut"
+  },
+  "cut_y": {
+   "type": "float",
+   "scope": [],
+   "default": 0,
+   "label": "Cut"
+  },
+  "datadir": {
+   "type": "string",
+   "scope": [],
+   "label": "Data directory"
+  },
+  "day": {
+   "type": "int",
+   "scope": [],
+   "label": "Day"
+  },
+  "debug": {
+   "type": "int",
+   "scope": [],
+   "min": 0.0,
+   "default": 1,
+   "label": "Debug level"
+  },
+  "default_acceleration": {
+   "type": "floats",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": [
+    "500.0"
+   ],
+   "mode": "comAdvanced",
+   "label": "Normal printing"
+  },
+  "default_bed_type": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Default bed type"
+  },
+  "default_filament_colour": {
+   "type": "strings",
+   "scope": [
+    "print"
+   ],
+   "default": [],
+   "mode": "comAdvanced",
+   "label": "Default color"
+  },
+  "default_filament_profile": {
+   "type": "strings",
+   "scope": [],
+   "default": null,
+   "label": "Default filament profile"
+  },
+  "default_jerk": {
+   "type": "floats",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": [
+    "0."
+   ],
+   "mode": "comAdvanced",
+   "label": "Default"
+  },
+  "default_junction_deviation": {
+   "type": "floats",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": [
+    "0."
+   ],
+   "mode": "comAdvanced",
+   "label": "Junction Deviation"
+  },
+  "default_print_profile": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "label": "Default process profile"
+  },
+  "default_sla_material_profile": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "label": ""
+  },
+  "default_sla_print_profile": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "label": ""
+  },
+  "delta_temperature": {
+   "type": "int",
+   "scope": [
+    "print"
+   ],
+   "min": -50.0,
+   "max": 50.0,
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "Preheat delta temperature"
+  },
+  "deretraction_speed": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "0."
+   ],
+   "mode": "comAdvanced",
+   "label": "De-retraction Speed"
+  },
+  "detect_narrow_internal_solid_infill": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": true,
+   "mode": "comAdvanced",
+   "label": "Detect narrow internal solid infill",
+   "category": "Strength"
+  },
+  "detect_overhang_wall": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": true,
+   "mode": "comAdvanced",
+   "label": "Detect overhang wall",
+   "category": "Quality"
+  },
+  "detect_thin_wall": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Detect thin wall",
+   "category": "Strength"
+  },
+  "different_settings_to_system": {
+   "type": "strings",
+   "scope": [],
+   "default": null
+  },
+  "disable_m73": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Disable set remaining print time"
+  },
+  "display_height": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 1.0,
+   "default": 68.0,
+   "label": ""
+  },
+  "display_mirror_x": {
+   "type": "bool",
+   "scope": [
+    "sla"
+   ],
+   "default": true,
+   "mode": "comAdvanced",
+   "label": ""
+  },
+  "display_mirror_y": {
+   "type": "bool",
+   "scope": [
+    "sla"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": ""
+  },
+  "display_orientation": {
+   "type": "enum",
+   "scope": [
+    "sla"
+   ],
+   "enum": [
+    "landscape",
+    "portrait"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": ""
+  },
+  "display_pixels_x": {
+   "type": "int",
+   "scope": [
+    "sla"
+   ],
+   "min": 100.0,
+   "default": 2560
+  },
+  "display_pixels_y": {
+   "type": "int",
+   "scope": [
+    "sla"
+   ],
+   "min": 100.0,
+   "default": 1440
+  },
+  "display_width": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 1.0,
+   "default": 120.0,
+   "label": ""
+  },
+  "dithering_local_z_direct_multicolor": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": true,
+   "mode": "comAdvanced",
+   "label": "Use direct multicolor Local-Z solver",
+   "category": "Others"
+  },
+  "dithering_local_z_infill": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Apply subdivision to infill",
+   "category": "Material"
+  },
+  "dithering_local_z_mode": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Subdivide Mix Layer",
+   "category": "Material"
+  },
+  "dithering_local_z_whole_objects": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Full domain",
+   "category": "Others"
+  },
+  "dithering_step_painted_zones_only": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": true,
+   "mode": "comAdvanced",
+   "label": "Use step size in painted zones only",
+   "category": "Others"
+  },
+  "dithering_z_step_size": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 0.0,
+   "mode": "comAdvanced",
+   "label": "Dithering Z step size",
+   "category": "Others"
+  },
+  "dont_filter_internal_bridges": {
+   "type": "enum",
+   "scope": [
+    "object"
+   ],
+   "enum": [
+    "disabled",
+    "limited",
+    "nofilter"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Filter out small internal bridges",
+   "category": "Quality"
+  },
+  "dont_slow_down_outer_wall": {
+   "type": "bools",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "e"
+   ],
+   "label": "Don't slow down outer walls"
+  },
+  "downward_check": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "Downward machines check"
+  },
+  "downward_settings": {
+   "type": "strings",
+   "scope": [],
+   "default": null,
+   "label": "downward machines settings"
+  },
+  "draft_shield": {
+   "type": "enum",
+   "scope": [
+    "print"
+   ],
+   "enum": [
+    "disabled",
+    "enabled"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Draft shield"
+  },
+  "duplicate_grid": {
+   "type": "point",
+   "scope": [],
+   "label": "Duplicate by grid"
+  },
+  "during_print_exhaust_fan_speed": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "default": [
+    "60"
+   ],
+   "mode": "comSimple",
+   "label": "Fan speed"
+  },
+  "e_position": {
+   "type": "floats",
+   "scope": [],
+   "label": "Absolute E position"
+  },
+  "e_restart_extra": {
+   "type": "floats",
+   "scope": [],
+   "label": "Extra de-retraction"
+  },
+  "e_retracted": {
+   "type": "floats",
+   "scope": [],
+   "label": "Retraction"
+  },
+  "elefant_foot_compensation": {
+   "type": "float",
+   "scope": [
+    "object",
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 0.0,
+   "mode": "comAdvanced",
+   "label": "Elephant foot compensation",
+   "category": "Quality"
+  },
+  "elefant_foot_compensation_layers": {
+   "type": "int",
+   "scope": [
+    "object"
+   ],
+   "min": 1.0,
+   "default": 1,
+   "mode": "comAdvanced",
+   "label": "Elephant foot compensation layers",
+   "category": "Quality"
+  },
+  "elefant_foot_min_width": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 0.2,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "emit_machine_limits_to_gcode": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": true,
+   "mode": "comAdvanced",
+   "label": "Emit limits to G-code",
+   "category": "Machine limits"
+  },
+  "enable_arc_fitting": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "Arc fitting"
+  },
+  "enable_change_pressure_when_wiping": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": true,
+   "mode": "comAdvanced",
+   "label": "Enable change pressure advance when wiping"
+  },
+  "enable_extra_bridge_layer": {
+   "type": "enum",
+   "scope": [
+    "object"
+   ],
+   "enum": [
+    "disabled",
+    "external_bridge_only",
+    "internal_bridge_only",
+    "apply_to_all"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Extra bridge layers (beta)",
+   "category": "Quality"
+  },
+  "enable_filament_ramming": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": true,
+   "mode": "comAdvanced",
+   "label": "Enable filament ramming"
+  },
+  "enable_long_retraction_when_cut": {
+   "type": "int",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "0"
+   ],
+   "mode": "comDevelop"
+  },
+  "enable_overhang_bridge_fan": {
+   "type": "bools",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "e"
+   ],
+   "mode": "comSimple",
+   "label": "Force cooling for overhangs and bridges"
+  },
+  "enable_overhang_speed": {
+   "type": "bools",
+   "scope": [
+    "region"
+   ],
+   "default": [
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "Slow down for overhang",
+   "category": "Speed"
+  },
+  "enable_overlap_area_carving": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comDevelop",
+   "label": "Carve overlaps by per-layer slice area",
+   "category": "Other"
+  },
+  "enable_pressure_advance": {
+   "type": "bools",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "e"
+   ],
+   "label": "Enable pressure advance"
+  },
+  "enable_prime_tower": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comSimple",
+   "label": "Enable"
+  },
+  "enable_support": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": false,
+   "label": "Enable support",
+   "category": "Support"
+  },
+  "enable_timelapse": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "Enable timelapse for print"
+  },
+  "enable_tower_interface_cooldown_during_tower": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comDevelop",
+   "label": "Cool down from interface boost during prime tower"
+  },
+  "enable_tower_interface_features": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comDevelop",
+   "label": "Enable tower interface features"
+  },
+  "enforce_support_layers": {
+   "type": "int",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "max": 5000.0,
+   "default": 0,
+   "mode": "comDevelop",
+   "label": "Enforce support for the first",
+   "category": "Support"
+  },
+  "eng_plate_temp": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 300.0,
+   "default": [
+    "45"
+   ],
+   "label": "Other layers"
+  },
+  "eng_plate_temp_initial_layer": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 300.0,
+   "default": [
+    "45"
+   ],
+   "label": "Initial layer"
+  },
+  "ensure_on_bed": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "Ensure on bed"
+  },
+  "ensure_vertical_shell_thickness": {
+   "type": "enum",
+   "scope": [
+    "region"
+   ],
+   "enum": [
+    "none",
+    "ensure_critical_only",
+    "ensure_moderate",
+    "ensure_all"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Ensure vertical shell thickness",
+   "category": "Strength"
+  },
+  "exclude_object": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Exclude objects"
+  },
+  "export_3mf": {
+   "type": "string",
+   "scope": [],
+   "default": "output.3mf",
+   "label": "Export 3MF"
+  },
+  "export_amf": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "Export AMF"
+  },
+  "export_gcode": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "Export G-code"
+  },
+  "export_obj": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "Export OBJ"
+  },
+  "export_settings": {
+   "type": "string",
+   "scope": [],
+   "default": "output.json",
+   "label": "Export Settings"
+  },
+  "export_sla": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "Export SLA"
+  },
+  "export_slicedata": {
+   "type": "string",
+   "scope": [],
+   "default": "cached_data",
+   "label": "Export slicing data"
+  },
+  "export_stl": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "Export STL"
+  },
+  "export_stls": {
+   "type": "string",
+   "scope": [],
+   "default": "stl_path",
+   "label": "Export multiple STLs"
+  },
+  "export_svg": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "Export SVG"
+  },
+  "exposure_time": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 10,
+   "label": ""
+  },
+  "external_infill_margin": {
+   "type": "float_or_percent",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Anchor solid infill by X mm",
+   "category": "Strength"
+  },
+  "extra_loading_move": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "default": -2.0,
+   "mode": "comAdvanced",
+   "label": "Extra loading distance"
+  },
+  "extra_perimeters_on_overhangs": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Extra perimeters on overhangs",
+   "category": "Quality"
+  },
+  "extra_solid_infills": {
+   "type": "string",
+   "scope": [
+    "region"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Insert solid layers",
+   "category": "Strength"
+  },
+  "extruded_volume": {
+   "type": "floats",
+   "scope": [],
+   "label": "Volume per extruder"
+  },
+  "extruded_volume_total": {
+   "type": "float",
+   "scope": [],
+   "label": "Total volume"
+  },
+  "extruded_weight": {
+   "type": "floats",
+   "scope": [],
+   "label": "Weight per extruder"
+  },
+  "extruded_weight_total": {
+   "type": "float",
+   "scope": [],
+   "label": "Total weight"
+  },
+  "extruder": {
+   "type": "int",
+   "scope": [],
+   "min": 0.0,
+   "default": [
+    "0"
+   ],
+   "mode": "comAdvanced",
+   "label": "Extruder",
+   "category": "Extruders"
+  },
+  "extruder_clearance_height_to_lid": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 120,
+   "mode": "comAdvanced",
+   "label": "Height to lid"
+  },
+  "extruder_clearance_height_to_rod": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 40,
+   "mode": "comAdvanced",
+   "label": "Height to rod"
+  },
+  "extruder_clearance_radius": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 40,
+   "mode": "comAdvanced",
+   "label": "Radius"
+  },
+  "extruder_colour": {
+   "type": "strings",
+   "scope": [
+    "print"
+   ],
+   "default": [],
+   "mode": "comAdvanced",
+   "label": "Extruder Color"
+  },
+  "extruder_offset": {
+   "type": "points",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "e",
+    "2",
+    "0",
+    "0"
+   ],
+   "mode": "comAdvanced",
+   "label": "Extruder offset"
+  },
+  "extrusion_rate_smoothing_external_perimeter_only": {
+   "type": "bools",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "Apply only on external features"
+  },
+  "faded_layers": {
+   "type": "int",
+   "scope": [
+    "sla"
+   ],
+   "min": 3.0,
+   "max": 20.0,
+   "default": 10,
+   "mode": "comAdvanced",
+   "label": ""
+  },
+  "fan_cooling_layer_time": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 1000.0,
+   "default": [
+    "60.0"
+   ],
+   "mode": "comSimple",
+   "label": "Layer time"
+  },
+  "fan_kickstart": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "Fan kick-start time"
+  },
+  "fan_max_speed": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "default": [
+    "100"
+   ],
+   "mode": "comSimple",
+   "label": "Fan speed"
+  },
+  "fan_min_speed": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "default": [
+    "20"
+   ],
+   "mode": "comSimple",
+   "label": "Fan speed"
+  },
+  "fan_speedup_overhangs": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": true,
+   "mode": "comAdvanced",
+   "label": "Only overhangs"
+  },
+  "fan_speedup_time": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "Fan speed-up time"
+  },
+  "fast_tilt_time": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 5.0,
+   "mode": "comAdvanced",
+   "label": ""
+  },
+  "filament_adhesiveness_category": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "100"
+   ],
+   "mode": "comDevelop",
+   "label": "Adhesiveness Category"
+  },
+  "filament_colour": {
+   "type": "strings",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "#F2754E"
+   ],
+   "mode": "comAdvanced",
+   "label": "Color"
+  },
+  "filament_colour_mode": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 1.0,
+   "default": [
+    "0"
+   ],
+   "mode": "comAdvanced",
+   "label": "Filament color display mode"
+  },
+  "filament_colour_new": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ]
+  },
+  "filament_cooling_final_speed": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "3.4"
+   ],
+   "mode": "comAdvanced",
+   "label": "Speed of the last cooling move"
+  },
+  "filament_cooling_initial_speed": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "2.2"
+   ],
+   "mode": "comAdvanced",
+   "label": "Speed of the first cooling move"
+  },
+  "filament_cooling_moves": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "max": 0.0,
+   "default": [
+    "4"
+   ],
+   "mode": "comAdvanced",
+   "label": "Number of cooling moves"
+  },
+  "filament_cost": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "0."
+   ],
+   "mode": "comAdvanced",
+   "label": "Price"
+  },
+  "filament_density": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "0."
+   ],
+   "mode": "comAdvanced",
+   "label": "Density"
+  },
+  "filament_diameter": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "1.75"
+   ],
+   "label": "Diameter"
+  },
+  "filament_end_gcode": {
+   "type": "strings",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    " "
+   ],
+   "mode": "comAdvanced",
+   "label": "End G-code"
+  },
+  "filament_extruder_id": {
+   "type": "int",
+   "scope": [],
+   "label": "Filament extruder ID"
+  },
+  "filament_flow_ratio": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 2.0,
+   "default": [
+    "1."
+   ],
+   "mode": "comAdvanced",
+   "label": "Flow ratio"
+  },
+  "filament_flow_step_size": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "1"
+   ],
+   "mode": "comDevelop",
+   "label": "Filament flow step size"
+  },
+  "filament_flow_support": {
+   "type": "strings",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "E"
+   ],
+   "mode": "comDevelop",
+   "label": "Filament flow support"
+  },
+  "filament_grouping_mode": {
+   "type": "string",
+   "scope": [
+    "print"
+   ],
+   "default": null,
+   "mode": "comDevelop",
+   "label": "Filament grouping mode"
+  },
+  "filament_ids": {
+   "type": "strings",
+   "scope": [],
+   "default": null
+  },
+  "filament_is_high_temperature": {
+   "type": "bools",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "e"
+   ],
+   "mode": "comSimple",
+   "label": "Is high-temperature filament"
+  },
+  "filament_is_support": {
+   "type": "bools",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "Support material"
+  },
+  "filament_loading_speed": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "28."
+   ],
+   "mode": "comAdvanced",
+   "label": "Loading speed"
+  },
+  "filament_loading_speed_start": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "3."
+   ],
+   "mode": "comAdvanced",
+   "label": "Loading speed at the start"
+  },
+  "filament_max_volumetric_speed": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "2."
+   ],
+   "mode": "comAdvanced",
+   "label": "Max volumetric speed"
+  },
+  "filament_minimal_purge_on_wipe_tower": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "15."
+   ],
+   "mode": "comAdvanced",
+   "label": "Minimal purge on wipe tower"
+  },
+  "filament_multi_colors": {
+   "type": "strings",
+   "scope": [
+    "print"
+   ],
+   "default": [],
+   "mode": "comAdvanced",
+   "label": "Filament multi colors"
+  },
+  "filament_multitool_ramming": {
+   "type": "bools",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "Enable ramming for multi-tool setups"
+  },
+  "filament_multitool_ramming_flow": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "10."
+   ],
+   "mode": "comAdvanced",
+   "label": "Multi-tool ramming flow"
+  },
+  "filament_multitool_ramming_volume": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "10."
+   ],
+   "mode": "comAdvanced",
+   "label": "Multi-tool ramming volume"
+  },
+  "filament_notes": {
+   "type": "strings",
+   "scope": [
+    "print"
+   ],
+   "default": [],
+   "mode": "comAdvanced",
+   "label": "Filament notes"
+  },
+  "filament_preset": {
+   "type": "string",
+   "scope": [],
+   "label": "Filament preset name"
+  },
+  "filament_ramming_parameters": {
+   "type": "strings",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "120 100 6.6 6.8 7.2 7.6 7.9 8.2 8.7 9.4 9.9 10.0|",
+    " 0.05 6.6 0.45 6.8 0.95 7.8 1.45 8.3 1.95 9.7 2.45 10 2.95 7.6 3.45 7.6 3.95 7.6 4.45 7.6 4.95 7.6"
+   ],
+   "mode": "comAdvanced",
+   "label": "Ramming parameters"
+  },
+  "filament_settings_id": {
+   "type": "strings",
+   "scope": [],
+   "default": []
+  },
+  "filament_shrink": {
+   "type": "percents",
+   "scope": [
+    "print"
+   ],
+   "min": 10.0,
+   "default": [
+    "100"
+   ],
+   "mode": "comAdvanced",
+   "label": "Shrinkage (XY)"
+  },
+  "filament_shrinkage_compensation_z": {
+   "type": "percents",
+   "scope": [
+    "print"
+   ],
+   "min": 10.0,
+   "default": [
+    "100"
+   ],
+   "mode": "comAdvanced",
+   "label": "Shrinkage (Z)"
+  },
+  "filament_soluble": {
+   "type": "bools",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "Soluble material"
+  },
+  "filament_stamping_distance": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "0."
+   ],
+   "mode": "comAdvanced",
+   "label": "Stamping distance measured from the center of the cooling tube"
+  },
+  "filament_stamping_loading_speed": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "0."
+   ],
+   "mode": "comAdvanced",
+   "label": "Stamping loading speed"
+  },
+  "filament_start_gcode": {
+   "type": "strings",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    " "
+   ],
+   "mode": "comAdvanced",
+   "label": "Start G-code"
+  },
+  "filament_toolchange_delay": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "0."
+   ],
+   "mode": "comAdvanced",
+   "label": "Delay after unloading"
+  },
+  "filament_tower_interface_pre_extrusion_dist": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "10."
+   ],
+   "mode": "comDevelop",
+   "label": "Interface layer pre-extrusion distance"
+  },
+  "filament_tower_interface_pre_extrusion_length": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "0."
+   ],
+   "mode": "comDevelop",
+   "label": "Interface layer pre-extrusion length"
+  },
+  "filament_tower_interface_print_temp": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": -1.0,
+   "default": [
+    "-1"
+   ],
+   "mode": "comDevelop",
+   "label": "Interface layer print temperature"
+  },
+  "filament_tower_ironing_area": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "4."
+   ],
+   "mode": "comDevelop",
+   "label": "Tower ironing area"
+  },
+  "filament_type": {
+   "type": "strings",
+   "scope": [
+    "print"
+   ],
+   "enum": [
+    "ABS",
+    "ABS-GF",
+    "ASA",
+    "ASA-Aero",
+    "BVOH",
+    "PCTG",
+    "EVA",
+    "FLEX",
+    "HIPS",
+    "PA",
+    "PA-CF",
+    "PA-GF",
+    "PA6-CF",
+    "PA11-CF",
+    "PC",
+    "PC-CF",
+    "PCTG",
+    "PE",
+    "PE-CF",
+    "PET-CF",
+    "PETG",
+    "PETG-CF",
+    "PETG-CF10",
+    "PETG-GF",
+    "PHA",
+    "PLA",
+    "PLA-AERO",
+    "PLA-CF",
+    "PP",
+    "PP-CF",
+    "PP-GF",
+    "PPA-CF",
+    "PPA-GF",
+    "PPS",
+    "PPS-CF",
+    "PVA",
+    "PVB",
+    "SBS",
+    "TPU"
+   ],
+   "default": [
+    "PLA"
+   ],
+   "mode": "comSimple",
+   "label": "Type"
+  },
+  "filament_unloading_speed": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "90."
+   ],
+   "mode": "comAdvanced",
+   "label": "Unloading speed"
+  },
+  "filament_unloading_speed_start": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "100."
+   ],
+   "mode": "comAdvanced",
+   "label": "Unloading speed at the start"
+  },
+  "filament_vendor": {
+   "type": "strings",
+   "scope": [],
+   "default": [
+    "(Undefined)"
+   ],
+   "mode": "comAdvanced",
+   "label": "Vendor"
+  },
+  "filament_volume_type": {
+   "type": "enums",
+   "scope": [
+    "print"
+   ],
+   "default": [],
+   "mode": "comDevelop",
+   "label": "Filament volume type"
+  },
+  "filename_format": {
+   "type": "string",
+   "scope": [
+    "print",
+    "sla"
+   ],
+   "default": "{input_filename_base}_{filament_type[initial_tool]}_{print_time}.gcode",
+   "mode": "comAdvanced",
+   "label": "Filename format"
+  },
+  "fill_multiline": {
+   "type": "int",
+   "scope": [
+    "region"
+   ],
+   "min": 1.0,
+   "max": 5.0,
+   "default": 1,
+   "label": "Fill Multiline"
+  },
+  "filter_out_gap_fill": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "Filter out tiny gaps",
+   "category": "Layers and Perimeters"
+  },
+  "first_layer_print_convex_hull": {
+   "type": "points",
+   "scope": [],
+   "label": "First layer convex hull"
+  },
+  "first_layer_print_max": {
+   "type": "floats",
+   "scope": [],
+   "label": "Top-right corner of first layer bounding box"
+  },
+  "first_layer_print_min": {
+   "type": "floats",
+   "scope": [],
+   "label": "Bottom-left corner of first layer bounding box"
+  },
+  "first_layer_print_sequence": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 16.0,
+   "default": [
+    "0"
+   ],
+   "label": "First layer print sequence"
+  },
+  "first_layer_print_size": {
+   "type": "floats",
+   "scope": [],
+   "label": "Size of the first layer bounding box"
+  },
+  "first_layer_sequence_choice": {
+   "type": "enum",
+   "scope": [],
+   "enum": [
+    "Auto",
+    "Customize"
+   ],
+   "default": null,
+   "mode": "comSimple",
+   "label": "First layer filament sequence",
+   "category": "Quality"
+  },
+  "first_layer_travel_acceleration": {
+   "type": "float_or_percent",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": [
+    "100.",
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "First layer travel"
+  },
+  "first_layer_travel_jerk": {
+   "type": "float_or_percent",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": [
+    "100.",
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "First layer travel"
+  },
+  "flush_into_infill": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": false,
+   "label": "Flush into objects' infill",
+   "category": "Flush options"
+  },
+  "flush_into_objects": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": false,
+   "label": "Flush into this object",
+   "category": "Flush options"
+  },
+  "flush_into_support": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": true,
+   "label": "Flush into objects' support",
+   "category": "Flush options"
+  },
+  "flush_multiplier": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "default": 0.3,
+   "label": "Flush multiplier"
+  },
+  "flush_volumes_matrix": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "0.",
+    "280.",
+    "280.",
+    "280.",
+    "280.",
+    "0.",
+    "280.",
+    "280.",
+    "280.",
+    "280.",
+    "0.",
+    "280.",
+    "280.",
+    "280.",
+    "280.",
+    "0."
+   ],
+   "label": "Purging volumes"
+  },
+  "flush_volumes_vector": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "140.",
+    "140.",
+    "140.",
+    "140.",
+    "140.",
+    "140.",
+    "140.",
+    "140."
+   ]
+  },
+  "full_fan_speed_layer": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 1000.0,
+   "default": [
+    "0"
+   ],
+   "mode": "comAdvanced",
+   "label": "Full fan speed at layer"
+  },
+  "fuzzy_skin": {
+   "type": "enum",
+   "scope": [
+    "region"
+   ],
+   "enum": [
+    "none",
+    "external",
+    "all",
+    "allwalls"
+   ],
+   "default": null,
+   "mode": "comSimple",
+   "label": "Fuzzy Skin",
+   "category": "Others"
+  },
+  "fuzzy_skin_first_layer": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": 0,
+   "mode": "comSimple",
+   "label": "Apply fuzzy skin to first layer",
+   "category": "Others"
+  },
+  "fuzzy_skin_mode": {
+   "type": "enum",
+   "scope": [
+    "region"
+   ],
+   "enum": [
+    "displacement",
+    "extrusion",
+    "combined"
+   ],
+   "default": null,
+   "mode": "comSimple",
+   "label": "Fuzzy skin generator mode",
+   "category": "Others"
+  },
+  "fuzzy_skin_noise_type": {
+   "type": "enum",
+   "scope": [
+    "region"
+   ],
+   "enum": [
+    "classic",
+    "perlin",
+    "billow",
+    "ridgedmulti",
+    "voronoi"
+   ],
+   "default": null,
+   "mode": "comSimple",
+   "label": "Fuzzy skin noise type",
+   "category": "Others"
+  },
+  "fuzzy_skin_octaves": {
+   "type": "int",
+   "scope": [
+    "region"
+   ],
+   "min": 1.0,
+   "max": 10.0,
+   "default": 4,
+   "mode": "comAdvanced",
+   "label": "Fuzzy Skin Noise Octaves",
+   "category": "Others"
+  },
+  "fuzzy_skin_persistence": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 0.01,
+   "max": 1.0,
+   "default": 0.5,
+   "mode": "comAdvanced",
+   "label": "Fuzzy skin noise persistence",
+   "category": "Others"
+  },
+  "fuzzy_skin_point_distance": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 5.0,
+   "default": 0.3,
+   "mode": "comSimple",
+   "label": "Fuzzy skin point distance",
+   "category": "Others"
+  },
+  "fuzzy_skin_scale": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 0.1,
+   "max": 500.0,
+   "default": 1.0,
+   "mode": "comAdvanced",
+   "label": "Fuzzy skin feature size",
+   "category": "Others"
+  },
+  "fuzzy_skin_thickness": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.2,
+   "mode": "comSimple",
+   "label": "Fuzzy skin thickness",
+   "category": "Others"
+  },
+  "gamma_correction": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "max": 1.0,
+   "default": 1.0,
+   "mode": "comAdvanced",
+   "label": ""
+  },
+  "gap_fill_target": {
+   "type": "enum",
+   "scope": [
+    "object"
+   ],
+   "enum": [
+    "everywhere",
+    "topbottom",
+    "nowhere"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Apply gap fill",
+   "category": "Strength"
+  },
+  "gap_infill_speed": {
+   "type": "floats",
+   "scope": [
+    "region"
+   ],
+   "min": 1.0,
+   "default": [
+    "30."
+   ],
+   "mode": "comAdvanced",
+   "label": "Gap infill",
+   "category": "Speed"
+  },
+  "gcode_add_line_number": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": 0,
+   "mode": "comDevelop",
+   "label": "Add line number"
+  },
+  "gcode_comments": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "Verbose G-code"
+  },
+  "gcode_flavor": {
+   "type": "enum",
+   "scope": [
+    "print"
+   ],
+   "enum": [
+    "marlin",
+    "klipper",
+    "reprapfirmware",
+    "repetier",
+    "teacup",
+    "makerware",
+    "marlin2",
+    "sailfish",
+    "mach3",
+    "machinekit",
+    "smoothie",
+    "no-extrusion"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "G-code flavor"
+  },
+  "gcode_label_objects": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": 1,
+   "mode": "comAdvanced",
+   "label": "Label objects"
+  },
+  "gcodeviewer": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "G-code viewer"
+  },
+  "graphic_effect_plate_temp": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 300.0,
+   "default": [
+    "0"
+   ],
+   "label": "Other layers"
+  },
+  "graphic_effect_plate_temp_initial_layer": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 300.0,
+   "default": [
+    "0"
+   ],
+   "label": "Initial layer"
+  },
+  "has_scarf_joint_seam": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": false,
+   "mode": "comAdvanced",
+   "category": "Machine limits"
+  },
+  "has_single_extruder_multi_material_priming": {
+   "type": "bool",
+   "scope": [],
+   "label": "Has single extruder MM priming"
+  },
+  "has_wipe_tower": {
+   "type": "bool",
+   "scope": [],
+   "label": "Has wipe tower"
+  },
+  "head_wrap_detect_zone": {
+   "type": "points",
+   "scope": [
+    "print"
+   ],
+   "default": [],
+   "mode": "comDevelop"
+  },
+  "help": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "Help"
+  },
+  "help_fff": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "Help (FFF options)"
+  },
+  "help_sla": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "Help (SLA options)"
+  },
+  "high_current_on_filament_swap": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "High extruder current on filament swap"
+  },
+  "hole_to_polyhole": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Convert holes to polyholes",
+   "category": "Quality"
+  },
+  "hole_to_polyhole_threshold": {
+   "type": "float_or_percent",
+   "scope": [
+    "region"
+   ],
+   "default": "0.01",
+   "mode": "comAdvanced",
+   "label": "Polyhole detection margin",
+   "category": "Quality"
+  },
+  "hole_to_polyhole_twisted": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": true,
+   "mode": "comAdvanced",
+   "label": "Polyhole twist",
+   "category": "Quality"
+  },
+  "hollowing_closing_distance": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "max": 10.0,
+   "default": 2.0,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "hollowing_enable": {
+   "type": "bool",
+   "scope": [
+    "sla"
+   ],
+   "default": false,
+   "mode": "comSimple",
+   "label": "",
+   "category": ""
+  },
+  "hollowing_min_thickness": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 1.0,
+   "max": 10.0,
+   "default": 3.0,
+   "mode": "comSimple",
+   "label": "",
+   "category": ""
+  },
+  "hollowing_quality": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.5,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "host_type": {
+   "type": "enum",
+   "scope": [],
+   "enum": [
+    "prusalink",
+    "prusaconnect",
+    "octoprint",
+    "duet",
+    "flashair",
+    "astrobox",
+    "repetier",
+    "mks",
+    "esp3d",
+    "crealityprint",
+    "obico",
+    "flashforge",
+    "simplyprint",
+    "elegoolink"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Host Type"
+  },
+  "hot_plate_temp": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 300.0,
+   "default": [
+    "45"
+   ],
+   "label": "Other layers"
+  },
+  "hot_plate_temp_initial_layer": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "max": 300.0,
+   "default": [
+    "45"
+   ],
+   "label": "Initial layer"
+  },
+  "hour": {
+   "type": "int",
+   "scope": [],
+   "label": "Hour"
+  },
+  "idle_temperature": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "0"
+   ],
+   "label": "Idle temperature"
+  },
+  "ignore_nonexistent_config": {
+   "type": "bool",
+   "scope": [],
+   "label": "Ignore non-existent config files"
+  },
+  "independent_support_layer_height": {
+   "type": "bool",
+   "scope": [
+    "object",
+    "print"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Independent support layer height",
+   "category": "Support"
+  },
+  "infill_anchor": {
+   "type": "float_or_percent",
+   "scope": [
+    "region"
+   ],
+   "enum": [
+    "0",
+    "1",
+    "2",
+    "5",
+    "10",
+    "1000"
+   ],
+   "default": "400%",
+   "mode": "comAdvanced",
+   "label": "Sparse infill anchor length",
+   "category": "Strength"
+  },
+  "infill_anchor_max": {
+   "type": "float_or_percent",
+   "scope": [
+    "region"
+   ],
+   "default": "20",
+   "mode": "comAdvanced",
+   "label": "Maximum length of the infill anchor",
+   "category": "Strength",
+   "enum": [
+    "0",
+    "1",
+    "2",
+    "5",
+    "10",
+    "1000"
+   ]
+  },
+  "infill_combination": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Infill combination",
+   "category": "Strength"
+  },
+  "infill_combination_max_layer_height": {
+   "type": "float_or_percent",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": "100%",
+   "mode": "comAdvanced",
+   "label": "Infill combination - Max layer height",
+   "category": "Strength"
+  },
+  "infill_direction": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 360.0,
+   "default": 45,
+   "mode": "comAdvanced",
+   "label": "Sparse infill direction",
+   "category": "Strength"
+  },
+  "infill_jerk": {
+   "type": "floats",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": [
+    "9."
+   ],
+   "mode": "comAdvanced",
+   "label": "Infill"
+  },
+  "infill_lock_depth": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "default": 1.0,
+   "mode": "comAdvanced",
+   "label": "Infill lock depth",
+   "category": "Strength"
+  },
+  "infill_overhang_angle": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 15.0,
+   "max": 75.0,
+   "default": 60,
+   "mode": "comAdvanced",
+   "label": "Infill overhang angle",
+   "category": "Strength"
+  },
+  "infill_shift_step": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 10.0,
+   "default": 0.4,
+   "mode": "comAdvanced",
+   "label": "Infill shift step",
+   "category": "Strength"
+  },
+  "infill_wall_overlap": {
+   "type": "percent",
+   "scope": [
+    "region"
+   ],
+   "default": 15,
+   "mode": "comAdvanced",
+   "label": "Infill/Wall overlap",
+   "category": "Strength"
+  },
+  "info": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "Output Model Info"
+  },
+  "inherits": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "label": "Inherits profile"
+  },
+  "inherits_group": {
+   "type": "strings",
+   "scope": [],
+   "default": null
+  },
+  "initial_exposure_time": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 15,
+   "label": ""
+  },
+  "initial_extruder": {
+   "type": "int",
+   "scope": [],
+   "label": "Initial extruder"
+  },
+  "initial_filament_type": {
+   "type": "string",
+   "scope": [],
+   "label": "Initial filament type"
+  },
+  "initial_layer_acceleration": {
+   "type": "floats",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": [
+    "300."
+   ],
+   "mode": "comAdvanced",
+   "label": "Initial layer"
+  },
+  "initial_layer_height": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 0.3,
+   "label": ""
+  },
+  "initial_layer_infill_speed": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 1.0,
+   "default": [
+    "60."
+   ],
+   "mode": "comAdvanced",
+   "label": "Initial layer infill"
+  },
+  "initial_layer_jerk": {
+   "type": "floats",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": [
+    "9."
+   ],
+   "mode": "comAdvanced",
+   "label": "Initial layer"
+  },
+  "initial_layer_line_width": {
+   "type": "float_or_percent",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 1000.0,
+   "default": "0",
+   "mode": "comAdvanced",
+   "label": "Initial layer",
+   "category": "Quality"
+  },
+  "initial_layer_min_bead_width": {
+   "type": "percent",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": 85,
+   "mode": "comAdvanced",
+   "label": "First layer minimum wall width",
+   "category": "Quality"
+  },
+  "initial_layer_print_height": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 0.2,
+   "label": "Initial layer height",
+   "category": "Quality"
+  },
+  "initial_layer_speed": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 1.0,
+   "default": [
+    "30."
+   ],
+   "mode": "comAdvanced",
+   "label": "Initial layer"
+  },
+  "initial_layer_travel_speed": {
+   "type": "floats_or_percents",
+   "scope": [
+    "print"
+   ],
+   "min": 1.0,
+   "default": [
+    "e",
+    "e",
+    "100.",
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "Initial layer travel speed",
+   "category": "Speed"
+  },
+  "initial_tool": {
+   "type": "int",
+   "scope": [],
+   "label": "Initial tool"
+  },
+  "inner_wall_acceleration": {
+   "type": "floats",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": [
+    "10000."
+   ],
+   "mode": "comAdvanced",
+   "label": "Inner wall"
+  },
+  "inner_wall_jerk": {
+   "type": "floats",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": [
+    "9."
+   ],
+   "mode": "comAdvanced",
+   "label": "Inner wall"
+  },
+  "inner_wall_line_width": {
+   "type": "float_or_percent",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 1000.0,
+   "default": "0",
+   "mode": "comAdvanced",
+   "label": "Inner wall",
+   "category": "Quality"
+  },
+  "inner_wall_speed": {
+   "type": "floats",
+   "scope": [
+    "region"
+   ],
+   "min": 1.0,
+   "default": [
+    "60."
+   ],
+   "mode": "comAdvanced",
+   "label": "Inner wall",
+   "category": "Speed"
+  },
+  "input_filename_base": {
+   "type": "string",
+   "scope": [],
+   "label": "Input filename without extension"
+  },
+  "interface_shells": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Interface shells",
+   "category": "Quality"
+  },
+  "interlocking_beam": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Use beam interlocking",
+   "category": "Advanced"
+  },
+  "interlocking_beam_layer_count": {
+   "type": "int",
+   "scope": [
+    "object"
+   ],
+   "min": 1.0,
+   "default": 2,
+   "mode": "comAdvanced",
+   "label": "Interlocking beam layers",
+   "category": "Advanced"
+  },
+  "interlocking_beam_width": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.01,
+   "default": 0.8,
+   "mode": "comAdvanced",
+   "label": "Interlocking beam width",
+   "category": "Advanced"
+  },
+  "interlocking_boundary_avoidance": {
+   "type": "int",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": 2,
+   "mode": "comAdvanced",
+   "label": "Interlocking boundary avoidance",
+   "category": "Advanced"
+  },
+  "interlocking_depth": {
+   "type": "int",
+   "scope": [
+    "object"
+   ],
+   "min": 1.0,
+   "default": 2,
+   "mode": "comAdvanced",
+   "label": "Interlocking depth",
+   "category": "Advanced"
+  },
+  "interlocking_orientation": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "max": 360.0,
+   "default": 22.5,
+   "mode": "comAdvanced",
+   "label": "Interlocking direction",
+   "category": "Advanced"
+  },
+  "internal_bridge_angle": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": 0.0,
+   "mode": "comAdvanced",
+   "label": "Internal bridge infill direction",
+   "category": "Strength"
+  },
+  "internal_bridge_density": {
+   "type": "percent",
+   "scope": [
+    "object"
+   ],
+   "min": 10.0,
+   "max": 100.0,
+   "default": 100,
+   "mode": "comAdvanced",
+   "label": "Internal bridge density",
+   "category": "Strength"
+  },
+  "internal_bridge_fan_speed": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": -1.0,
+   "max": 100.0,
+   "default": [
+    "-1"
+   ],
+   "mode": "comAdvanced",
+   "label": "Internal bridges fan speed"
+  },
+  "internal_bridge_flow": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 2.0,
+   "default": 1,
+   "mode": "comAdvanced",
+   "label": "Internal bridge flow ratio",
+   "category": "Quality"
+  },
+  "internal_bridge_speed": {
+   "type": "floats_or_percents",
+   "scope": [
+    "region"
+   ],
+   "min": 1.0,
+   "default": [
+    "e",
+    "e",
+    "150.",
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "Internal",
+   "category": "Speed"
+  },
+  "internal_solid_infill_acceleration": {
+   "type": "floats_or_percents",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": [
+    "e",
+    "e",
+    "100.",
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "Internal solid infill"
+  },
+  "internal_solid_infill_line_width": {
+   "type": "float_or_percent",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 1000.0,
+   "default": "0",
+   "mode": "comAdvanced",
+   "label": "Internal solid infill",
+   "category": "Quality"
+  },
+  "internal_solid_infill_pattern": {
+   "type": "enum",
+   "scope": [
+    "region"
+   ],
+   "default": null,
+   "label": "Internal solid infill pattern",
+   "category": "Strength",
+   "enum": [
+    "monotonic",
+    "monotonicline",
+    "rectilinear",
+    "alignedrectilinear",
+    "concentric",
+    "hilbertcurve",
+    "archimedeanchords",
+    "octagramspiral"
+   ]
+  },
+  "internal_solid_infill_speed": {
+   "type": "floats",
+   "scope": [
+    "region"
+   ],
+   "min": 1.0,
+   "default": [
+    "100."
+   ],
+   "mode": "comAdvanced",
+   "label": "Internal solid infill",
+   "category": "Speed"
+  },
+  "ironing_angle": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": -1.0,
+   "max": 359.0,
+   "default": -1,
+   "mode": "comAdvanced",
+   "label": "Ironing angle",
+   "category": "Quality"
+  },
+  "ironing_direction": {
+   "type": "float",
+   "scope": [
+    "region"
+   ]
+  },
+  "ironing_fan_speed": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": -1.0,
+   "max": 100.0,
+   "default": [
+    "-1"
+   ],
+   "mode": "comAdvanced",
+   "label": "Ironing fan speed"
+  },
+  "ironing_flow": {
+   "type": "percent",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "default": 10,
+   "mode": "comAdvanced",
+   "label": "Ironing flow",
+   "category": "Quality"
+  },
+  "ironing_inset": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "Ironing inset",
+   "category": "Quality"
+  },
+  "ironing_pattern": {
+   "type": "enum",
+   "scope": [
+    "region"
+   ],
+   "enum": [
+    "rectilinear",
+    "concentric"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Ironing Pattern",
+   "category": "Quality"
+  },
+  "ironing_spacing": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.1,
+   "mode": "comAdvanced",
+   "label": "Ironing line spacing",
+   "category": "Quality"
+  },
+  "ironing_speed": {
+   "type": "floats",
+   "scope": [
+    "region"
+   ],
+   "min": 1.0,
+   "default": [
+    "20."
+   ],
+   "mode": "comAdvanced",
+   "label": "Ironing speed",
+   "category": "Quality"
+  },
+  "ironing_type": {
+   "type": "enum",
+   "scope": [
+    "region"
+   ],
+   "enum": [
+    "no ironing",
+    "top",
+    "topmost",
+    "solid"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Ironing Type",
+   "category": "Quality"
+  },
+  "is_extruder_used": {
+   "type": "bools",
+   "scope": [],
+   "label": "Is extruder used?"
+  },
+  "is_infill_first": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": [
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "Print infill first",
+   "category": "Quality"
+  },
+  "lateral_lattice_angle_1": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": -75.0,
+   "max": 75.0,
+   "default": -45,
+   "mode": "comAdvanced",
+   "label": "Lateral lattice angle 1",
+   "category": "Strength"
+  },
+  "lateral_lattice_angle_2": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": -75.0,
+   "max": 75.0,
+   "default": 45,
+   "mode": "comAdvanced",
+   "label": "Lateral lattice angle 2",
+   "category": "Strength"
+  },
+  "layer_change_gcode": {
+   "type": "string",
+   "scope": [
+    "print"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Layer change G-code"
+  },
+  "layer_height": {
+   "type": "float",
+   "scope": [
+    "object",
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 0.2,
+   "label": "Layer height",
+   "category": "Quality"
+  },
+  "layer_num": {
+   "type": "int",
+   "scope": [],
+   "label": "Layer number"
+  },
+  "layer_z": {
+   "type": "float",
+   "scope": [],
+   "label": "Layer Z"
+  },
+  "line_width": {
+   "type": "float_or_percent",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "max": 1000.0,
+   "default": "0",
+   "mode": "comAdvanced",
+   "label": "Default",
+   "category": "Quality"
+  },
+  "load": {
+   "type": "strings",
+   "scope": [],
+   "label": "Load config file"
+  },
+  "load_assemble_list": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "label": "Load assemble list"
+  },
+  "load_custom_gcodes": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "label": "Load custom G-code"
+  },
+  "load_defaultfila": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "Load default filaments"
+  },
+  "load_filament_ids": {
+   "type": "ints",
+   "scope": [],
+   "default": null,
+   "label": "Load filament IDs"
+  },
+  "load_filaments": {
+   "type": "strings",
+   "scope": [],
+   "default": null,
+   "label": "Load Filament Settings"
+  },
+  "load_settings": {
+   "type": "strings",
+   "scope": [],
+   "default": null,
+   "label": "Load General Settings"
+  },
+  "load_slicedata": {
+   "type": "strings",
+   "scope": [],
+   "default": "cached_data",
+   "label": "Load slicing data"
+  },
+  "local_z_wipe_tower_purge_lines": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 1.0,
+   "default": 3.0,
+   "mode": "comAdvanced",
+   "label": "Local-Z mini wipe lines"
+  },
+  "long_retractions_when_cut": {
+   "type": "bools",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "e"
+   ],
+   "mode": "comDevelop",
+   "label": "Long retraction when cut (beta)"
+  },
+  "machine_end_gcode": {
+   "type": "string",
+   "scope": [
+    "print"
+   ],
+   "default": "M104 S0 ; turn off temperature\nG28 X0  ; home X axis\nM84     ; disable motors\n",
+   "mode": "comAdvanced",
+   "label": "End G-code"
+  },
+  "machine_load_filament_time": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 0.0,
+   "mode": "comAdvanced",
+   "label": "Filament load time"
+  },
+  "machine_max_acceleration_e": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ]
+  },
+  "machine_max_acceleration_extruding": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "1500.",
+    "1250."
+   ],
+   "mode": "comSimple",
+   "category": "Machine limits"
+  },
+  "machine_max_acceleration_retracting": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "1500.",
+    "1250."
+   ],
+   "mode": "comSimple",
+   "category": "Machine limits"
+  },
+  "machine_max_acceleration_travel": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "0.",
+    "0."
+   ],
+   "mode": "comAdvanced",
+   "category": "Machine limits"
+  },
+  "machine_max_acceleration_x": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ]
+  },
+  "machine_max_acceleration_y": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ]
+  },
+  "machine_max_acceleration_z": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ]
+  },
+  "machine_max_jerk_e": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ]
+  },
+  "machine_max_jerk_x": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ]
+  },
+  "machine_max_jerk_y": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ]
+  },
+  "machine_max_jerk_z": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ]
+  },
+  "machine_max_junction_deviation": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "0.",
+    "0."
+   ],
+   "mode": "comAdvanced",
+   "category": "Machine limits"
+  },
+  "machine_max_speed_e": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ]
+  },
+  "machine_max_speed_x": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ]
+  },
+  "machine_max_speed_y": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ]
+  },
+  "machine_max_speed_z": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ]
+  },
+  "machine_min_extruding_rate": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "0.",
+    "0."
+   ],
+   "mode": "comDevelop",
+   "category": "Machine limits"
+  },
+  "machine_min_travel_rate": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "0.",
+    "0."
+   ],
+   "mode": "comDevelop",
+   "category": "Machine limits"
+  },
+  "machine_pause_gcode": {
+   "type": "string",
+   "scope": [
+    "print"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Pause G-code"
+  },
+  "machine_start_gcode": {
+   "type": "string",
+   "scope": [
+    "print"
+   ],
+   "default": "G28 ; home all axes\nG1 Z5 F5000 ; lift nozzle\n",
+   "mode": "comAdvanced",
+   "label": "Start G-code"
+  },
+  "machine_tool_change_time": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "0."
+   ],
+   "mode": "comAdvanced",
+   "label": "Tool change time"
+  },
+  "machine_unload_filament_time": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 0.0,
+   "mode": "comAdvanced",
+   "label": "Filament unload time"
+  },
+  "make_overhang_printable": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Make overhangs printable",
+   "category": "Quality"
+  },
+  "make_overhang_printable_angle": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "max": 90.0,
+   "default": 55.0,
+   "mode": "comAdvanced",
+   "label": "Make overhangs printable - Maximum angle",
+   "category": "Quality"
+  },
+  "make_overhang_printable_hole_size": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": 0.0,
+   "mode": "comAdvanced",
+   "label": "Make overhangs printable - Hole area",
+   "category": "Quality"
+  },
+  "makerlab_name": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "label": "MakerLab name"
+  },
+  "makerlab_version": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "label": "MakerLab version"
+  },
+  "manual_filament_change": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Manual Filament Change"
+  },
+  "material_colour": {
+   "type": "string",
+   "scope": [],
+   "default": "#29B2B2",
+   "label": ""
+  },
+  "material_correction": {
+   "type": "floats",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": null,
+   "mode": "comAdvanced"
+  },
+  "material_correction_x": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 1.0,
+   "mode": "comAdvanced"
+  },
+  "material_correction_y": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 1.0,
+   "mode": "comAdvanced"
+  },
+  "material_correction_z": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 1.0,
+   "mode": "comAdvanced"
+  },
+  "material_density": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 1.0,
+   "label": ""
+  },
+  "material_print_speed": {
+   "type": "enum",
+   "scope": [
+    "sla"
+   ],
+   "enum": [
+    "slow",
+    "fast"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": ""
+  },
+  "material_type": {
+   "type": "string",
+   "scope": [],
+   "enum": [
+    "Tough",
+    "Flexible",
+    "Casting",
+    "Dental",
+    "Heat-resistant"
+   ],
+   "default": "Tough",
+   "label": ""
+  },
+  "material_vendor": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "label": ""
+  },
+  "max_bridge_length": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "Max bridge length",
+   "category": "Support"
+  },
+  "max_exposure_time": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 100,
+   "mode": "comAdvanced",
+   "label": ""
+  },
+  "max_initial_exposure_time": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 150,
+   "mode": "comAdvanced",
+   "label": ""
+  },
+  "max_layer_height": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "0."
+   ],
+   "mode": "comAdvanced",
+   "label": "Max"
+  },
+  "max_layer_z": {
+   "type": "float",
+   "scope": [],
+   "label": "Maximal layer Z"
+  },
+  "max_resonance_avoidance_speed": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 120,
+   "mode": "comAdvanced",
+   "label": "Max"
+  },
+  "max_travel_detour_distance": {
+   "type": "float_or_percent",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": "0",
+   "mode": "comAdvanced",
+   "label": "Avoid crossing walls - Max detour length",
+   "category": "Quality"
+  },
+  "max_volumetric_extrusion_rate_slope": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "0."
+   ],
+   "mode": "comAdvanced",
+   "label": "Extrusion rate smoothing"
+  },
+  "max_volumetric_extrusion_rate_slope_segment_length": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.5,
+   "max": 5.0,
+   "default": [
+    "3."
+   ],
+   "mode": "comAdvanced",
+   "label": "Smoothing segment length"
+  },
+  "metadata_name": {
+   "type": "strings",
+   "scope": [],
+   "default": null,
+   "label": "metadata name list"
+  },
+  "metadata_value": {
+   "type": "strings",
+   "scope": [],
+   "default": null,
+   "label": "metadata value list"
+  },
+  "min_bead_width": {
+   "type": "percent",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": 85,
+   "mode": "comAdvanced",
+   "label": "Minimum wall width",
+   "category": "Quality"
+  },
+  "min_exposure_time": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": ""
+  },
+  "min_feature_size": {
+   "type": "percent",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": 25,
+   "mode": "comAdvanced",
+   "label": "Minimum feature size",
+   "category": "Quality"
+  },
+  "min_initial_exposure_time": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": ""
+  },
+  "min_layer_height": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "0.07"
+   ],
+   "mode": "comAdvanced",
+   "label": "Min"
+  },
+  "min_length_factor": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "max": 25.0,
+   "default": 0.5,
+   "mode": "comAdvanced",
+   "label": "Minimum wall length",
+   "category": "Quality"
+  },
+  "min_resonance_avoidance_speed": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 70,
+   "mode": "comAdvanced",
+   "label": "Min"
+  },
+  "min_save": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "Minimum save"
+  },
+  "min_skirt_length": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 0.0,
+   "mode": "comAdvanced",
+   "label": "Skirt minimum extrusion length"
+  },
+  "min_width_top_surface": {
+   "type": "float_or_percent",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": "300%",
+   "mode": "comAdvanced",
+   "label": "One wall threshold",
+   "category": "Quality"
+  },
+  "minimum_sparse_infill_area": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": 15,
+   "mode": "comAdvanced",
+   "label": "Minimum sparse infill threshold",
+   "category": "Strength"
+  },
+  "minute": {
+   "type": "int",
+   "scope": [],
+   "label": "Minute"
+  },
+  "mixed_color_layer_height_a": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 0.0,
+   "mode": "comAdvanced",
+   "label": "Dithering cadence height A",
+   "category": "Others"
+  },
+  "mixed_color_layer_height_b": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 0.0,
+   "mode": "comAdvanced",
+   "label": "Dithering cadence height B",
+   "category": "Others"
+  },
+  "mixed_filament_advanced_dithering": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Advanced dithering",
+   "category": "Others"
+  },
+  "mixed_filament_component_bias_enabled": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Enable mixed filament bias",
+   "category": "Others"
+  },
+  "mixed_filament_definitions": {
+   "type": "string",
+   "scope": [
+    "print"
+   ],
+   "default": "",
+   "mode": "comAdvanced",
+   "label": "Mixed filament custom definitions"
+  },
+  "mixed_filament_gradient_mode": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Height-weighted cadence",
+   "category": "Others"
+  },
+  "mixed_filament_height_lower_bound": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.01,
+   "default": 0.04,
+   "mode": "comAdvanced",
+   "label": "Local-Z lower height bound",
+   "category": "Others"
+  },
+  "mixed_filament_height_upper_bound": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.01,
+   "default": 0.16,
+   "mode": "comAdvanced",
+   "label": "Local-Z upper height bound",
+   "category": "Others"
+  },
+  "mixed_filament_pointillism_line_gap": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 0.0,
+   "mode": "comAdvanced",
+   "label": "Pointillisme line gap",
+   "category": "Others"
+  },
+  "mixed_filament_pointillism_pixel_size": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 0.0,
+   "mode": "comAdvanced",
+   "label": "Pointillisme pixel size",
+   "category": "Others"
+  },
+  "mixed_filament_region_collapse": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": true,
+   "mode": "comAdvanced",
+   "label": "Collapse same-color mixed regions",
+   "category": "Others"
+  },
+  "mixed_filament_surface_indentation": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": -2.0,
+   "max": 2.0,
+   "default": 0.0,
+   "mode": "comAdvanced",
+   "label": "Selective Expansion contraction",
+   "category": "Others"
+  },
+  "mmu_segmented_region_interlocking_depth": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": 0.0,
+   "mode": "comAdvanced",
+   "label": "Interlocking depth of a segmented region",
+   "category": "Advanced"
+  },
+  "mmu_segmented_region_max_width": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": 0.0,
+   "mode": "comAdvanced",
+   "label": "Maximum width of a segmented region",
+   "category": "Advanced"
+  },
+  "month": {
+   "type": "int",
+   "scope": [],
+   "label": "Month"
+  },
+  "mstpp": {
+   "type": "int",
+   "scope": [],
+   "default": 300,
+   "label": "mstpp"
+  },
+  "mtcpp": {
+   "type": "int",
+   "scope": [],
+   "default": 1000000,
+   "label": "mtcpp"
+  },
+  "no_check": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "No check"
+  },
+  "normal_print_time": {
+   "type": "string",
+   "scope": [],
+   "label": "Print time (normal mode)"
+  },
+  "normative_check": {
+   "type": "bool",
+   "scope": [],
+   "default": true,
+   "label": "Normative check"
+  },
+  "notes": {
+   "type": "string",
+   "scope": [
+    "print"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Configuration notes"
+  },
+  "nozzle_diameter": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "max": 100.0,
+   "default": [
+    "0.4"
+   ],
+   "mode": "comAdvanced",
+   "label": "Nozzle diameter"
+  },
+  "nozzle_height": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 2.5,
+   "mode": "comDevelop",
+   "label": "Nozzle height"
+  },
+  "nozzle_hrc": {
+   "type": "int",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 500.0,
+   "default": [
+    "0"
+   ],
+   "mode": "comDevelop",
+   "label": "Nozzle HRC"
+  },
+  "nozzle_temperature": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "200"
+   ],
+   "label": "Other layers"
+  },
+  "nozzle_temperature_initial_layer": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "200"
+   ],
+   "label": "Initial layer"
+  },
+  "nozzle_temperature_range_high": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "240"
+   ],
+   "label": "Max"
+  },
+  "nozzle_temperature_range_low": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "190"
+   ],
+   "label": "Min"
+  },
+  "nozzle_type": {
+   "type": "enum",
+   "scope": [
+    "print"
+   ],
+   "enum": [
+    "undefine",
+    "hardened_steel",
+    "stainless_steel",
+    "brass"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Nozzle type"
+  },
+  "nozzle_volume": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "0.0"
+   ],
+   "mode": "comAdvanced",
+   "label": "Nozzle volume"
+  },
+  "nozzle_volume_type": {
+   "type": "enums",
+   "scope": [
+    "print"
+   ],
+   "min": 1.0,
+   "default": [],
+   "mode": "comDevelop",
+   "label": "Nozzle volume type"
+  },
+  "num_extruders": {
+   "type": "int",
+   "scope": [],
+   "label": "Number of extruders"
+  },
+  "num_instances": {
+   "type": "int",
+   "scope": [],
+   "label": "Number of instances"
+  },
+  "num_objects": {
+   "type": "int",
+   "scope": [],
+   "label": "Number of objects"
+  },
+  "num_printing_extruders": {
+   "type": "int",
+   "scope": [],
+   "label": "Number of printing extruders"
+  },
+  "only_one_wall_first_layer": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": false,
+   "label": "Only one wall on first layer",
+   "category": "Quality"
+  },
+  "only_one_wall_top": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": false,
+   "label": "Only one wall on top surfaces",
+   "category": "Quality"
+  },
+  "ooze_prevention": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Enable"
+  },
+  "orient": {
+   "type": "int",
+   "scope": [],
+   "default": 0,
+   "label": "Orient Options"
+  },
+  "other_layers_print_sequence": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 16.0,
+   "default": [
+    "0"
+   ],
+   "label": "Other layers print sequence"
+  },
+  "other_layers_print_sequence_nums": {
+   "type": "int",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "0"
+   ],
+   "label": "The number of other layers print sequence"
+  },
+  "other_layers_sequence_choice": {
+   "type": "enum",
+   "scope": [],
+   "enum": [
+    "Auto",
+    "Customize"
+   ],
+   "default": null,
+   "mode": "comSimple",
+   "label": "Other layers filament sequence",
+   "category": "Quality"
+  },
+  "outer_wall_acceleration": {
+   "type": "floats",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": [
+    "500."
+   ],
+   "mode": "comAdvanced",
+   "label": "Outer wall"
+  },
+  "outer_wall_jerk": {
+   "type": "floats",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": [
+    "9."
+   ],
+   "mode": "comAdvanced",
+   "label": "Outer wall"
+  },
+  "outer_wall_line_width": {
+   "type": "float_or_percent",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 1000.0,
+   "default": "0",
+   "mode": "comAdvanced",
+   "label": "Outer wall",
+   "category": "Quality"
+  },
+  "outer_wall_speed": {
+   "type": "floats",
+   "scope": [
+    "region"
+   ],
+   "min": 1.0,
+   "default": [
+    "60."
+   ],
+   "mode": "comAdvanced",
+   "label": "Outer wall",
+   "category": "Speed"
+  },
+  "output": {
+   "type": "string",
+   "scope": [],
+   "label": "Output File"
+  },
+  "outputdir": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "label": "Output directory"
+  },
+  "overhang_1_4_speed": {
+   "type": "floats_or_percents",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": [
+    "e",
+    "e",
+    "0.",
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "category": "Speed"
+  },
+  "overhang_2_4_speed": {
+   "type": "floats_or_percents",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": [
+    "e",
+    "e",
+    "0.",
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "category": "Speed"
+  },
+  "overhang_3_4_speed": {
+   "type": "floats_or_percents",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": [
+    "e",
+    "e",
+    "0.",
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "category": "Speed"
+  },
+  "overhang_4_4_speed": {
+   "type": "floats_or_percents",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": [
+    "e",
+    "e",
+    "0.",
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "category": "Speed"
+  },
+  "overhang_fan_speed": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "default": [
+    "100"
+   ],
+   "mode": "comAdvanced",
+   "label": "Overhangs and external bridges fan speed"
+  },
+  "overhang_fan_threshold": {
+   "type": "enums",
+   "scope": [
+    "print"
+   ],
+   "enum": [
+    "0%",
+    "10%",
+    "25%",
+    "50%",
+    "75%",
+    "95%"
+   ],
+   "default": [
+    "e",
+    "e",
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "Overhang cooling activation threshold"
+  },
+  "overhang_reverse": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Reverse on even",
+   "category": "Quality"
+  },
+  "overhang_reverse_internal_only": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Reverse only internal perimeters",
+   "category": "Quality"
+  },
+  "overhang_reverse_threshold": {
+   "type": "float_or_percent",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": "50%",
+   "mode": "comAdvanced",
+   "label": "Reverse threshold",
+   "category": "Quality"
+  },
+  "overhang_threshold_participating_cooling": {
+   "type": "enums",
+   "scope": [
+    "print"
+   ],
+   "enum": [
+    "0%",
+    "10%",
+    "25%",
+    "50%",
+    "75%",
+    "100%"
+   ],
+   "default": [
+    "e",
+    "e",
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "Overhang threshold for participating cooling"
+  },
+  "overhang_totally_speed": {
+   "type": "floats_or_percents",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": [
+    "e",
+    "e",
+    "10.",
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "category": "Speed"
+  },
+  "pad_around_object": {
+   "type": "bool",
+   "scope": [
+    "sla"
+   ],
+   "default": false,
+   "mode": "comSimple",
+   "label": "",
+   "category": ""
+  },
+  "pad_around_object_everywhere": {
+   "type": "bool",
+   "scope": [
+    "sla"
+   ],
+   "default": false,
+   "mode": "comSimple",
+   "label": "",
+   "category": ""
+  },
+  "pad_brim_size": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "max": 30.0,
+   "default": 1.6,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "pad_edge_radius": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ]
+  },
+  "pad_enable": {
+   "type": "bool",
+   "scope": [
+    "sla"
+   ],
+   "default": true,
+   "mode": "comSimple",
+   "label": "",
+   "category": ""
+  },
+  "pad_max_merge_distance": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 50.0,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "pad_object_connector_penetration": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 0.3,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "pad_object_connector_stride": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 10,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "pad_object_connector_width": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 0.5,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "pad_object_gap": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "max": 10.0,
+   "default": 1,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "pad_wall_height": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "max": 30.0,
+   "default": 0.0,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "pad_wall_slope": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 45.0,
+   "max": 90.0,
+   "default": 90.0,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "pad_wall_thickness": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "max": 30.0,
+   "default": 2.0,
+   "mode": "comSimple",
+   "label": "",
+   "category": ""
+  },
+  "parking_pos_retraction": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 92.0,
+   "mode": "comAdvanced",
+   "label": "Filament parking position"
+  },
+  "pellet_flow_coefficient": {
+   "type": "floats",
+   "scope": [],
+   "min": 0.0,
+   "default": [
+    "0.4157"
+   ],
+   "label": "Pellet flow coefficient"
+  },
+  "pellet_modded_printer": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "mode": "comSimple",
+   "label": "Pellet Modded Printer"
+  },
+  "physical_printer_preset": {
+   "type": "string",
+   "scope": [],
+   "label": "Physical printer name"
+  },
+  "pipe": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "label": "Send progress to pipe"
+  },
+  "position": {
+   "type": "floats",
+   "scope": [],
+   "label": "Position"
+  },
+  "post_process": {
+   "type": "strings",
+   "scope": [
+    "print"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Post-processing Scripts"
+  },
+  "precise_outer_wall": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": [
+    "e"
+   ],
+   "label": "Precise wall",
+   "category": "Quality"
+  },
+  "precise_z_height": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "Precise Z height"
+  },
+  "preferred_orientation": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": -360.0,
+   "max": 360.0,
+   "default": 0.0,
+   "mode": "comAdvanced",
+   "label": "Preferred orientation"
+  },
+  "preheat_steps": {
+   "type": "int",
+   "scope": [
+    "print"
+   ],
+   "min": 1.0,
+   "max": 10.0,
+   "default": 1,
+   "mode": "comDevelop",
+   "label": "Preheat steps"
+  },
+  "preheat_time": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 120.0,
+   "default": 30.0,
+   "mode": "comAdvanced",
+   "label": "Preheat time"
+  },
+  "preset_name": {
+   "type": "string",
+   "scope": [],
+   "default": null
+  },
+  "preset_names": {
+   "type": "strings",
+   "scope": [],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Printer preset names"
+  },
+  "pressure_advance": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "max": 2.0,
+   "default": [
+    "0.02"
+   ],
+   "mode": "comAdvanced",
+   "label": "Pressure advance"
+  },
+  "prime_tower_brim_chamfer": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": true,
+   "mode": "comDevelop",
+   "label": "Brim chamfer"
+  },
+  "prime_tower_brim_chamfer_max_width": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 4.0,
+   "mode": "comDevelop",
+   "label": "Max chamfer width"
+  },
+  "prime_tower_brim_width": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 3.0,
+   "mode": "comAdvanced",
+   "label": "Brim width"
+  },
+  "prime_tower_enable_framework": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Internal ribs"
+  },
+  "prime_tower_width": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 2.0,
+   "default": 60.0,
+   "mode": "comSimple",
+   "label": "Width"
+  },
+  "prime_volume": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 1.0,
+   "default": 45.0,
+   "mode": "comSimple",
+   "label": "Prime volume"
+  },
+  "print_bed_max": {
+   "type": "floats",
+   "scope": [],
+   "label": "Top-right corner of print bed bounding box"
+  },
+  "print_bed_min": {
+   "type": "floats",
+   "scope": [],
+   "label": "Bottom-left corner of print bed bounding box"
+  },
+  "print_bed_size": {
+   "type": "floats",
+   "scope": [],
+   "label": "Size of the print bed bounding box"
+  },
+  "print_compatible_printers": {
+   "type": "strings",
+   "scope": [],
+   "default": null
+  },
+  "print_flow_ratio": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 0.01,
+   "max": 2.0,
+   "default": 1,
+   "mode": "comAdvanced",
+   "label": "Flow ratio"
+  },
+  "print_host": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Hostname, IP or URL"
+  },
+  "print_host_webui": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Device UI"
+  },
+  "print_order": {
+   "type": "enum",
+   "scope": [
+    "print"
+   ],
+   "enum": [
+    "default",
+    "as_obj_list"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Intra-layer order"
+  },
+  "print_preset": {
+   "type": "string",
+   "scope": [],
+   "label": "Print preset name"
+  },
+  "print_sequence": {
+   "type": "enum",
+   "scope": [
+    "print"
+   ],
+   "enum": [
+    "by layer",
+    "by object"
+   ],
+   "default": null,
+   "mode": "comSimple",
+   "label": "Print sequence"
+  },
+  "print_settings_id": {
+   "type": "string",
+   "scope": [],
+   "default": null
+  },
+  "print_time": {
+   "type": "string",
+   "scope": [],
+   "label": "Print time (normal mode)"
+  },
+  "printable_area": {
+   "type": "points",
+   "scope": [
+    "print",
+    "sla"
+   ],
+   "default": [
+    "e",
+    "2",
+    "0",
+    "0",
+    "e",
+    "2",
+    "200",
+    "0",
+    "e",
+    "2",
+    "200",
+    "200",
+    "e",
+    "2",
+    "0",
+    "200"
+   ],
+   "mode": "comAdvanced",
+   "label": "Printable area"
+  },
+  "printable_height": {
+   "type": "float",
+   "scope": [
+    "print",
+    "sla"
+   ],
+   "min": 0.0,
+   "max": 214700.0,
+   "default": 100.0,
+   "mode": "comSimple",
+   "label": "Printable height"
+  },
+  "printer_flow_support": {
+   "type": "strings",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "E"
+   ],
+   "mode": "comDevelop",
+   "label": "Printer flow support"
+  },
+  "printer_model": {
+   "type": "string",
+   "scope": [
+    "print"
+   ],
+   "default": null,
+   "label": "Printer type"
+  },
+  "printer_notes": {
+   "type": "string",
+   "scope": [
+    "print"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Printer notes"
+  },
+  "printer_preset": {
+   "type": "string",
+   "scope": [],
+   "label": "Printer preset name"
+  },
+  "printer_settings_id": {
+   "type": "string",
+   "scope": [],
+   "default": null
+  },
+  "printer_structure": {
+   "type": "enum",
+   "scope": [
+    "print"
+   ],
+   "enum": [
+    "undefine",
+    "corexy",
+    "i3",
+    "hbot",
+    "delta"
+   ],
+   "default": null,
+   "mode": "comDevelop",
+   "label": "Printer structure"
+  },
+  "printer_technology": {
+   "type": "enum",
+   "scope": [
+    "sla"
+   ],
+   "enum": [
+    "FFF",
+    "SLA"
+   ],
+   "default": null,
+   "label": "Printer technology"
+  },
+  "printer_variant": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "label": "Printer variant"
+  },
+  "printhost_apikey": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "API Key / Password"
+  },
+  "printhost_authorization_type": {
+   "type": "enum",
+   "scope": [],
+   "enum": [
+    "key",
+    "user"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Authorization Type"
+  },
+  "printhost_cafile": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "HTTPS CA File"
+  },
+  "printhost_password": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Password"
+  },
+  "printhost_port": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Printer"
+  },
+  "printhost_ssl_ignore_revoke": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Ignore HTTPS certificate revocation checks"
+  },
+  "printhost_user": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "User"
+  },
+  "printing_by_object_gcode": {
+   "type": "string",
+   "scope": [
+    "print"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Between Object G-code"
+  },
+  "printing_filament_types": {
+   "type": "string",
+   "scope": [],
+   "label": "Used filament types"
+  },
+  "process_flow_support": {
+   "type": "strings",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "E"
+   ],
+   "mode": "comDevelop",
+   "label": "Process flow support"
+  },
+  "project_schema_version": {
+   "type": "int",
+   "scope": [
+    "print"
+   ]
+  },
+  "purge_in_prime_tower": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": true,
+   "mode": "comAdvanced",
+   "label": "Purge in prime tower"
+  },
+  "raft_contact_distance": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": 0.1,
+   "mode": "comAdvanced",
+   "label": "Raft contact Z distance",
+   "category": "Support"
+  },
+  "raft_expansion": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": 1.5,
+   "mode": "comAdvanced",
+   "label": "Raft expansion",
+   "category": "Support"
+  },
+  "raft_first_layer_density": {
+   "type": "percent",
+   "scope": [
+    "object"
+   ],
+   "min": 10.0,
+   "max": 100.0,
+   "default": 90,
+   "mode": "comAdvanced",
+   "label": "Initial layer density",
+   "category": "Support"
+  },
+  "raft_first_layer_expansion": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": -1.0,
+   "default": -1,
+   "mode": "comAdvanced",
+   "label": "Initial layer expansion",
+   "category": "Support"
+  },
+  "raft_layers": {
+   "type": "int",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "Raft layers",
+   "category": "Support"
+  },
+  "ramming_line_width_ratio": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "default": 2.0,
+   "mode": "comAdvanced",
+   "label": "Ramming line width ratio"
+  },
+  "ramming_pressure_advance_value": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "default": 0.0,
+   "mode": "comAdvanced",
+   "label": "Pressure advance value when ramming"
+  },
+  "reduce_crossing_wall": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Avoid crossing walls",
+   "category": "Quality"
+  },
+  "reduce_fan_stop_start_freq": {
+   "type": "bools",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "e"
+   ],
+   "label": "Keep fan always on"
+  },
+  "reduce_infill_retraction": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Reduce infill retraction"
+  },
+  "relative_correction": {
+   "type": "floats",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": null,
+   "mode": "comAdvanced",
+   "label": ""
+  },
+  "relative_correction_x": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 1.0,
+   "mode": "comAdvanced",
+   "label": ""
+  },
+  "relative_correction_y": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 1.0,
+   "mode": "comAdvanced",
+   "label": ""
+  },
+  "relative_correction_z": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 1.0,
+   "mode": "comAdvanced",
+   "label": ""
+  },
+  "repair": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "Repair"
+  },
+  "repetitions": {
+   "type": "int",
+   "scope": [],
+   "default": 1,
+   "label": "Repetition count"
+  },
+  "required_nozzle_HRC": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 500.0,
+   "default": [
+    "0"
+   ],
+   "mode": "comDevelop",
+   "label": "Required nozzle HRC"
+  },
+  "resolution": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 0.01,
+   "mode": "comAdvanced",
+   "label": "Resolution"
+  },
+  "resonance_avoidance": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Resonance avoidance"
+  },
+  "retract_before_wipe": {
+   "type": "percents",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "100"
+   ],
+   "mode": "comAdvanced",
+   "label": "Retract amount before wipe"
+  },
+  "retract_length_toolchange": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "10."
+   ],
+   "mode": "comAdvanced",
+   "label": "Retraction Length (Toolchange)"
+  },
+  "retract_lift_above": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "0."
+   ],
+   "mode": "comAdvanced",
+   "label": "Only lift Z above"
+  },
+  "retract_lift_below": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "0."
+   ],
+   "mode": "comAdvanced",
+   "label": "Only lift Z below"
+  },
+  "retract_lift_enforce": {
+   "type": "enums",
+   "scope": [
+    "print"
+   ],
+   "enum": [
+    "All Surfaces",
+    "Top Only",
+    "Bottom Only",
+    "Top and Bottom"
+   ],
+   "default": [
+    "e",
+    "E",
+    "e",
+    "e",
+    "e",
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "On surfaces"
+  },
+  "retract_restart_extra": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "0."
+   ],
+   "mode": "comAdvanced",
+   "label": "Extra length on restart"
+  },
+  "retract_restart_extra_toolchange": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "0."
+   ],
+   "mode": "comAdvanced",
+   "label": "Extra length on restart"
+  },
+  "retract_when_changing_layer": {
+   "type": "bools",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "Retract when change layer"
+  },
+  "retraction_distances_when_cut": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 10.0,
+   "max": 18.0,
+   "default": [
+    "18"
+   ],
+   "mode": "comDevelop",
+   "label": "Retraction distance when cut"
+  },
+  "retraction_length": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "0.8"
+   ],
+   "mode": "comSimple",
+   "label": "Length"
+  },
+  "retraction_minimum_travel": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "2."
+   ],
+   "mode": "comAdvanced",
+   "label": "Travel distance threshold"
+  },
+  "retraction_speed": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "30."
+   ],
+   "mode": "comAdvanced",
+   "label": "Retraction Speed"
+  },
+  "role_based_wipe_speed": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": true,
+   "mode": "comAdvanced",
+   "label": "Role base wipe speed"
+  },
+  "rotate": {
+   "type": "float",
+   "scope": [],
+   "default": 0,
+   "label": "Rotate"
+  },
+  "rotate_x": {
+   "type": "float",
+   "scope": [],
+   "default": 0,
+   "label": "Rotate around X"
+  },
+  "rotate_y": {
+   "type": "float",
+   "scope": [],
+   "default": 0,
+   "label": "Rotate around Y"
+  },
+  "scale": {
+   "type": "strings",
+   "scope": [],
+   "label": "Scale per object"
+  },
+  "scale_to_fit": {
+   "type": "point3",
+   "scope": [],
+   "default": null,
+   "label": "Scale to Fit"
+  },
+  "scan_first_layer": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Scan first layer"
+  },
+  "scarf_angle_threshold": {
+   "type": "int",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 180.0,
+   "default": 155,
+   "mode": "comAdvanced",
+   "label": "Conditional angle threshold"
+  },
+  "scarf_joint_flow_ratio": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "max": 2.0,
+   "default": 1,
+   "mode": "comDevelop",
+   "label": "Scarf joint flow ratio"
+  },
+  "scarf_joint_speed": {
+   "type": "float_or_percent",
+   "scope": [
+    "region"
+   ],
+   "min": 1.0,
+   "default": "100%",
+   "mode": "comAdvanced",
+   "label": "Scarf joint speed",
+   "category": "Quality"
+  },
+  "scarf_overhang_threshold": {
+   "type": "percent",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": 40,
+   "mode": "comAdvanced",
+   "label": "Conditional overhang threshold",
+   "category": "Quality"
+  },
+  "seam_gap": {
+   "type": "float_or_percent",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": "10%",
+   "mode": "comAdvanced",
+   "label": "Seam gap"
+  },
+  "seam_position": {
+   "type": "enum",
+   "scope": [
+    "object"
+   ],
+   "enum": [
+    "nearest",
+    "aligned",
+    "aligned_back",
+    "back",
+    "random"
+   ],
+   "default": null,
+   "mode": "comSimple",
+   "label": "Seam position",
+   "category": "Quality"
+  },
+  "seam_slope_conditional": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Conditional scarf joint"
+  },
+  "seam_slope_entire_loop": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Scarf around entire wall"
+  },
+  "seam_slope_inner_walls": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Scarf joint for inner walls"
+  },
+  "seam_slope_min_length": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": 20,
+   "mode": "comAdvanced",
+   "label": "Scarf length"
+  },
+  "seam_slope_start_height": {
+   "type": "float_or_percent",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": "0",
+   "mode": "comAdvanced",
+   "label": "Scarf start height"
+  },
+  "seam_slope_steps": {
+   "type": "int",
+   "scope": [
+    "region"
+   ],
+   "min": 1.0,
+   "default": 10,
+   "mode": "comAdvanced",
+   "label": "Scarf steps"
+  },
+  "seam_slope_type": {
+   "type": "enum",
+   "scope": [
+    "region"
+   ],
+   "enum": [
+    "none",
+    "external",
+    "all"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Scarf joint seam (beta)"
+  },
+  "second": {
+   "type": "int",
+   "scope": [],
+   "label": "Second"
+  },
+  "silent_mode": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comDevelop",
+   "label": "Supports silent mode"
+  },
+  "silent_print_time": {
+   "type": "string",
+   "scope": [],
+   "label": "Print time (silent mode)"
+  },
+  "single_extruder_multi_material": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": true,
+   "mode": "comAdvanced",
+   "label": "Single Extruder Multi Material"
+  },
+  "single_extruder_multi_material_priming": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Prime all printing extruders"
+  },
+  "single_instance": {
+   "type": "bool",
+   "scope": [],
+   "label": "Single instance mode"
+  },
+  "single_loop_draft_shield": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Single loop after first layer"
+  },
+  "skeleton_infill_density": {
+   "type": "percent",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "default": 25,
+   "mode": "comAdvanced",
+   "label": "Skeleton infill density",
+   "category": "Strength"
+  },
+  "skeleton_infill_line_width": {
+   "type": "float_or_percent",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": "100%",
+   "mode": "comAdvanced",
+   "label": "Skeleton line width",
+   "category": "Strength"
+  },
+  "skin_infill_density": {
+   "type": "percent",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "default": 25,
+   "mode": "comAdvanced",
+   "label": "Skin infill density",
+   "category": "Strength"
+  },
+  "skin_infill_depth": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "default": 2.0,
+   "mode": "comAdvanced",
+   "label": "Skin infill depth",
+   "category": "Strength"
+  },
+  "skin_infill_line_width": {
+   "type": "float_or_percent",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": "100%",
+   "mode": "comAdvanced",
+   "label": "Skin line width",
+   "category": "Strength"
+  },
+  "skip_modified_gcodes": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "Skip modified G-code in 3mf"
+  },
+  "skip_objects": {
+   "type": "ints",
+   "scope": [],
+   "default": null,
+   "label": "Skip Objects"
+  },
+  "skirt_distance": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 60.0,
+   "default": 2,
+   "mode": "comAdvanced",
+   "label": "Skirt distance"
+  },
+  "skirt_height": {
+   "type": "int",
+   "scope": [
+    "print"
+   ],
+   "max": 10000.0,
+   "default": 1,
+   "mode": "comSimple",
+   "label": "Skirt height"
+  },
+  "skirt_loops": {
+   "type": "int",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 10.0,
+   "default": 1,
+   "mode": "comSimple",
+   "label": "Skirt loops"
+  },
+  "skirt_speed": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 50.0,
+   "mode": "comAdvanced",
+   "label": "Skirt speed"
+  },
+  "skirt_start_angle": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": -180.0,
+   "max": 180.0,
+   "default": -135,
+   "mode": "comAdvanced",
+   "label": "Skirt start point"
+  },
+  "skirt_type": {
+   "type": "enum",
+   "scope": [
+    "print"
+   ],
+   "enum": [
+    "combined",
+    "perobject"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Skirt type"
+  },
+  "sla_material_settings_id": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "label": ""
+  },
+  "sla_print_settings_id": {
+   "type": "string",
+   "scope": [],
+   "default": null,
+   "label": ""
+  },
+  "slice": {
+   "type": "int",
+   "scope": [],
+   "default": 0,
+   "label": "Slice"
+  },
+  "slice_closing_radius": {
+   "type": "float",
+   "scope": [
+    "object",
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 0.049,
+   "mode": "comAdvanced",
+   "label": "Slice gap closing radius",
+   "category": "Quality"
+  },
+  "slicing_mode": {
+   "type": "enum",
+   "scope": [
+    "object"
+   ],
+   "enum": [
+    "regular",
+    "even_odd",
+    "close_holes"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Slicing Mode",
+   "category": "Other"
+  },
+  "slow_down_for_layer_cooling": {
+   "type": "bools",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "e"
+   ],
+   "label": "Slow printing down for better layer cooling"
+  },
+  "slow_down_layer_time": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 1000.0,
+   "default": [
+    "5.0"
+   ],
+   "mode": "comSimple",
+   "label": "Layer time"
+  },
+  "slow_down_layers": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "0"
+   ],
+   "mode": "comAdvanced",
+   "label": "Number of slow layers",
+   "category": "Speed"
+  },
+  "slow_down_min_speed": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "10."
+   ],
+   "mode": "comAdvanced",
+   "label": "Min print speed"
+  },
+  "slow_tilt_time": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 8.0,
+   "mode": "comAdvanced",
+   "label": ""
+  },
+  "slowdown_for_curled_perimeters": {
+   "type": "bools",
+   "scope": [
+    "region"
+   ],
+   "default": [
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "Slow down for curled perimeters",
+   "category": "Speed"
+  },
+  "small_area_infill_flow_compensation": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Small area flow compensation (beta)"
+  },
+  "small_area_infill_flow_compensation_model": {
+   "type": "strings",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "0,0",
+    "\\n0.2,0.4444",
+    "\\n0.4,0.6145",
+    "\\n0.6,0.7059",
+    "\\n0.8,0.7619",
+    "\\n1.5,0.8571",
+    "\\n2,0.8889",
+    "\\n3,0.9231",
+    "\\n5,0.9520",
+    "\\n10,1"
+   ],
+   "mode": "comAdvanced",
+   "label": "Flow Compensation Model"
+  },
+  "small_perimeter_speed": {
+   "type": "floats_or_percents",
+   "scope": [
+    "region"
+   ],
+   "min": 1.0,
+   "default": [
+    "e",
+    "e",
+    "50.",
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "Small perimeters",
+   "category": "Speed"
+  },
+  "small_perimeter_threshold": {
+   "type": "floats",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": [
+    "0."
+   ],
+   "mode": "comAdvanced",
+   "label": "Small perimeters threshold",
+   "category": "Speed"
+  },
+  "solid_infill_direction": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 360.0,
+   "default": 45,
+   "mode": "comAdvanced",
+   "label": "Solid infill direction",
+   "category": "Strength"
+  },
+  "solid_infill_filament": {
+   "type": "int",
+   "scope": [
+    "region"
+   ],
+   "min": 1.0,
+   "default": 1,
+   "mode": "comAdvanced",
+   "label": "Solid infill",
+   "category": "Extruders"
+  },
+  "solid_infill_rotate_template": {
+   "type": "string",
+   "scope": [
+    "region"
+   ],
+   "default": "",
+   "mode": "comAdvanced",
+   "label": "Solid infill rotation template",
+   "category": "Strength"
+  },
+  "spaghetti_detector": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comSimple",
+   "label": "Enable spaghetti detector"
+  },
+  "sparse_infill_acceleration": {
+   "type": "floats_or_percents",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": [
+    "e",
+    "e",
+    "100.",
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "Sparse infill"
+  },
+  "sparse_infill_density": {
+   "type": "percent",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "default": 20,
+   "label": "Sparse infill density",
+   "category": "Strength"
+  },
+  "sparse_infill_filament": {
+   "type": "int",
+   "scope": [
+    "region"
+   ],
+   "min": 1.0,
+   "default": 1,
+   "mode": "comAdvanced",
+   "label": "Infill",
+   "category": "Extruders"
+  },
+  "sparse_infill_line_width": {
+   "type": "float_or_percent",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 1000.0,
+   "default": "0",
+   "mode": "comAdvanced",
+   "label": "Sparse infill",
+   "category": "Quality"
+  },
+  "sparse_infill_pattern": {
+   "type": "enum",
+   "scope": [
+    "region"
+   ],
+   "enum": [
+    "rectilinear",
+    "alignedrectilinear",
+    "zigzag",
+    "crosszag",
+    "lockedzag",
+    "line",
+    "grid",
+    "triangles",
+    "tri-hexagon",
+    "cubic",
+    "adaptivecubic",
+    "quartercubic",
+    "supportcubic",
+    "lightning",
+    "honeycomb",
+    "3dhoneycomb",
+    "lateral-honeycomb",
+    "lateral-lattice",
+    "crosshatch",
+    "tpmsd",
+    "tpmsfk",
+    "gyroid",
+    "concentric",
+    "hilbertcurve",
+    "archimedeanchords",
+    "octagramspiral"
+   ],
+   "default": null,
+   "label": "Sparse infill pattern",
+   "category": "Strength"
+  },
+  "sparse_infill_rotate_template": {
+   "type": "string",
+   "scope": [
+    "region"
+   ],
+   "default": "",
+   "mode": "comAdvanced",
+   "label": "Sparse infill rotation template",
+   "category": "Strength"
+  },
+  "sparse_infill_speed": {
+   "type": "floats",
+   "scope": [
+    "region"
+   ],
+   "min": 1.0,
+   "default": [
+    "100."
+   ],
+   "mode": "comAdvanced",
+   "label": "Sparse infill",
+   "category": "Speed"
+  },
+  "spiral_finishing_flow_ratio": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "Spiral finishing flow ratio"
+  },
+  "spiral_mode": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comSimple",
+   "label": "Spiral vase"
+  },
+  "spiral_mode_max_xy_smoothing": {
+   "type": "float_or_percent",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 1000.0,
+   "default": "200%",
+   "mode": "comAdvanced",
+   "label": "Max XY Smoothing"
+  },
+  "spiral_mode_smooth": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comSimple",
+   "label": "Smooth Spiral"
+  },
+  "spiral_starting_flow_ratio": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "Spiral starting flow ratio"
+  },
+  "split": {
+   "type": "bool",
+   "scope": [],
+   "label": "Split"
+  },
+  "staggered_inner_seams": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Staggered inner seams"
+  },
+  "standby_temperature_delta": {
+   "type": "int",
+   "scope": [
+    "print"
+   ],
+   "default": -5,
+   "mode": "comAdvanced",
+   "label": "Temperature variation"
+  },
+  "start_end_points": {
+   "type": "points",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "e",
+    "2",
+    "30",
+    "-3",
+    "e",
+    "2",
+    "54",
+    "245"
+   ],
+   "mode": "comDevelop",
+   "label": "Start end points"
+  },
+  "supertack_plate_temp": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 120.0,
+   "default": [
+    "35"
+   ],
+   "label": "Other layers"
+  },
+  "supertack_plate_temp_initial_layer": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 120.0,
+   "default": [
+    "35"
+   ],
+   "label": "Initial layer"
+  },
+  "support_air_filtration": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": true,
+   "mode": "comDevelop",
+   "label": "Support air filtration"
+  },
+  "support_angle": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "max": 359.0,
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "Pattern angle",
+   "category": "Support"
+  },
+  "support_base_diameter": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "max": 30.0,
+   "default": 4.0,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "support_base_height": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 1.0,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "support_base_pattern": {
+   "type": "enum",
+   "scope": [
+    "object"
+   ],
+   "enum": [
+    "default",
+    "rectilinear",
+    "rectilinear-grid",
+    "honeycomb",
+    "lightning",
+    "hollow"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Base pattern",
+   "category": "Support"
+  },
+  "support_base_pattern_spacing": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": 2.5,
+   "mode": "comAdvanced",
+   "label": "Base pattern spacing",
+   "category": "Support"
+  },
+  "support_base_safety_distance": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "max": 10.0,
+   "default": 1,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "support_bottom_interface_spacing": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": 0.5,
+   "mode": "comAdvanced",
+   "label": "Bottom interface spacing",
+   "category": "Support"
+  },
+  "support_bottom_z_distance": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": 0.2,
+   "mode": "comAdvanced",
+   "label": "Bottom Z distance",
+   "category": "Support"
+  },
+  "support_buildplate_only": {
+   "type": "bool",
+   "scope": [
+    "sla"
+   ],
+   "default": false,
+   "mode": "comSimple",
+   "label": "",
+   "category": ""
+  },
+  "support_chamber_temp_control": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": true,
+   "mode": "comDevelop",
+   "label": "Support control chamber temperature"
+  },
+  "support_critical_angle": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "max": 90.0,
+   "default": 45,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "support_critical_regions_only": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Support critical regions only",
+   "category": "Support"
+  },
+  "support_expansion": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "Normal Support expansion",
+   "category": "Support"
+  },
+  "support_filament": {
+   "type": "int",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": 0,
+   "mode": "comSimple",
+   "label": "Support/raft base",
+   "category": "Support"
+  },
+  "support_head_front_diameter": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 0.4,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "support_head_penetration": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 0.2,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "support_head_width": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "max": 20.0,
+   "default": 1.0,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "support_interface_bottom_layers": {
+   "type": "int",
+   "scope": [
+    "object"
+   ],
+   "enum": [
+    "-1"
+   ],
+   "min": -1.0,
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "Bottom interface layers",
+   "category": "Support"
+  },
+  "support_interface_filament": {
+   "type": "int",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": 0,
+   "mode": "comSimple",
+   "label": "Support/raft interface",
+   "category": "Support"
+  },
+  "support_interface_loop_pattern": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Interface use loop pattern",
+   "category": "Support"
+  },
+  "support_interface_min_area": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "enum": [
+    "0",
+    "0.25",
+    "0.64",
+    "1"
+   ],
+   "min": 0.0,
+   "default": 0.25,
+   "mode": "comAdvanced",
+   "label": "Minimum Support Contact Area",
+   "category": "Support"
+  },
+  "support_interface_not_for_body": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": true,
+   "mode": "comSimple",
+   "label": "Avoid interface filament for base",
+   "category": "Support"
+  },
+  "support_interface_pattern": {
+   "type": "enum",
+   "scope": [
+    "object"
+   ],
+   "enum": [
+    "auto",
+    "rectilinear",
+    "concentric",
+    "rectilinear_interlaced",
+    "grid"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Interface pattern",
+   "category": "Support"
+  },
+  "support_interface_spacing": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": 0.5,
+   "mode": "comAdvanced",
+   "label": "Top interface spacing",
+   "category": "Support"
+  },
+  "support_interface_speed": {
+   "type": "floats",
+   "scope": [
+    "object"
+   ],
+   "min": 1.0,
+   "default": [
+    "80."
+   ],
+   "mode": "comAdvanced",
+   "label": "Support interface",
+   "category": "Speed"
+  },
+  "support_interface_top_layers": {
+   "type": "int",
+   "scope": [
+    "object"
+   ],
+   "enum": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "min": 0.0,
+   "default": 3,
+   "mode": "comAdvanced",
+   "label": "Top interface layers",
+   "category": "Support"
+  },
+  "support_ironing": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Ironing Support Interface",
+   "category": "Support"
+  },
+  "support_ironing_flow": {
+   "type": "percent",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "default": 10,
+   "mode": "comAdvanced",
+   "label": "Support Ironing flow",
+   "category": "Support"
+  },
+  "support_ironing_pattern": {
+   "type": "enum",
+   "scope": [
+    "object"
+   ],
+   "enum": [
+    "rectilinear",
+    "concentric"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Support Ironing Pattern",
+   "category": "Support"
+  },
+  "support_ironing_spacing": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.1,
+   "mode": "comAdvanced",
+   "label": "Support Ironing line spacing",
+   "category": "Support"
+  },
+  "support_line_width": {
+   "type": "float_or_percent",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "max": 1000.0,
+   "default": "0",
+   "mode": "comAdvanced",
+   "label": "Support",
+   "category": "Quality"
+  },
+  "support_material_interface_fan_speed": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": -1.0,
+   "max": 100.0,
+   "default": [
+    "-1"
+   ],
+   "mode": "comAdvanced",
+   "label": "Support interface fan speed"
+  },
+  "support_max_bridge_length": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 15.0,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "support_max_bridges_on_pillar": {
+   "type": "int",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "max": 50.0,
+   "default": 3,
+   "mode": "comAdvanced",
+   "label": ""
+  },
+  "support_max_pillar_link_distance": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 10.0,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "support_multi_bed_types": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comSimple",
+   "label": "Support multi bed types"
+  },
+  "support_object_elevation": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "max": 150.0,
+   "default": 5.0,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "support_object_first_layer_gap": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "max": 10.0,
+   "default": 0.2,
+   "mode": "comAdvanced",
+   "label": "Support/object first layer gap",
+   "category": "Support"
+  },
+  "support_object_xy_distance": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "max": 10.0,
+   "default": 0.35,
+   "mode": "comAdvanced",
+   "label": "Support/object xy distance",
+   "category": "Support"
+  },
+  "support_on_build_plate_only": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": false,
+   "mode": "comSimple",
+   "label": "On build plate only",
+   "category": "Support"
+  },
+  "support_pillar_connection_mode": {
+   "type": "enum",
+   "scope": [
+    "sla"
+   ],
+   "enum": [
+    "zigzag",
+    "cross",
+    "dynamic"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": ""
+  },
+  "support_pillar_diameter": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "max": 15.0,
+   "default": 1.0,
+   "mode": "comSimple",
+   "label": "",
+   "category": ""
+  },
+  "support_pillar_widening_factor": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.0,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "support_points_density_relative": {
+   "type": "int",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 100,
+   "label": "",
+   "category": ""
+  },
+  "support_points_minimal_distance": {
+   "type": "float",
+   "scope": [
+    "sla"
+   ],
+   "min": 0.0,
+   "default": 1.0,
+   "label": "",
+   "category": ""
+  },
+  "support_remove_small_overhang": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": true,
+   "mode": "comAdvanced",
+   "label": "Remove small overhangs",
+   "category": "Support"
+  },
+  "support_small_pillar_diameter_percent": {
+   "type": "percent",
+   "scope": [
+    "sla"
+   ],
+   "min": 1.0,
+   "max": 100.0,
+   "default": 50,
+   "mode": "comAdvanced",
+   "label": "",
+   "category": ""
+  },
+  "support_speed": {
+   "type": "floats",
+   "scope": [
+    "object"
+   ],
+   "min": 1.0,
+   "default": [
+    "80."
+   ],
+   "mode": "comAdvanced",
+   "label": "Support",
+   "category": "Speed"
+  },
+  "support_style": {
+   "type": "enum",
+   "scope": [
+    "object"
+   ],
+   "enum": [
+    "default",
+    "grid",
+    "snug",
+    "organic",
+    "tree_slim",
+    "tree_strong",
+    "tree_hybrid"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Style",
+   "category": "Support"
+  },
+  "support_threshold_angle": {
+   "type": "int",
+   "scope": [
+    "object"
+   ],
+   "min": 1.0,
+   "max": 90.0,
+   "default": 30,
+   "mode": "comSimple",
+   "label": "Threshold angle",
+   "category": "Support"
+  },
+  "support_threshold_overlap": {
+   "type": "float_or_percent",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "default": "50%",
+   "mode": "comSimple",
+   "label": "Threshold overlap",
+   "category": "Support"
+  },
+  "support_top_z_distance": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "enum": [
+    "0",
+    "0.1",
+    "0.2"
+   ],
+   "min": 0.0,
+   "default": 0.2,
+   "mode": "comAdvanced",
+   "label": "Top Z distance",
+   "category": "Support"
+  },
+  "support_transition_flow_ratio": {
+   "type": "float_or_percent",
+   "scope": [
+    "object"
+   ],
+   "min": 0.1,
+   "max": 2.0,
+   "default": "1",
+   "mode": "comAdvanced",
+   "label": "Support transition flow ratio",
+   "category": "Support"
+  },
+  "support_transition_perimeter": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": true,
+   "mode": "comAdvanced",
+   "label": "Support transition perimeter",
+   "category": "Support"
+  },
+  "support_transition_speed": {
+   "type": "floats",
+   "scope": [
+    "object"
+   ],
+   "min": 1.0,
+   "default": [
+    "50."
+   ],
+   "mode": "comAdvanced",
+   "label": "Support transition speed",
+   "category": "Speed"
+  },
+  "support_type": {
+   "type": "enum",
+   "scope": [
+    "object"
+   ],
+   "enum": [
+    "normal(auto)",
+    "tree(auto)",
+    "normal(manual)",
+    "tree(manual)"
+   ],
+   "default": null,
+   "mode": "comSimple",
+   "label": "Type",
+   "category": "Support"
+  },
+  "supports_enable": {
+   "type": "bool",
+   "scope": [
+    "sla"
+   ],
+   "default": true,
+   "mode": "comSimple",
+   "label": "",
+   "category": ""
+  },
+  "sw_renderer": {
+   "type": "bool",
+   "scope": [],
+   "min": 0.0,
+   "label": "Render with a software renderer"
+  },
+  "symmetric_infill_y_axis": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Symmetric infill Y axis",
+   "category": "Strength"
+  },
+  "temperature_vitrification": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "100"
+   ],
+   "mode": "comSimple",
+   "label": "Softening temperature"
+  },
+  "template_custom_gcode": {
+   "type": "string",
+   "scope": [
+    "print"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Custom G-code"
+  },
+  "textured_cool_plate_temp": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 300.0,
+   "default": [
+    "40"
+   ],
+   "label": "Other layers"
+  },
+  "textured_cool_plate_temp_initial_layer": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 120.0,
+   "default": [
+    "40"
+   ],
+   "label": "Initial layer"
+  },
+  "textured_plate_temp": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 300.0,
+   "default": [
+    "45"
+   ],
+   "label": "Other layers"
+  },
+  "textured_plate_temp_initial_layer": {
+   "type": "ints",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 300.0,
+   "default": [
+    "45"
+   ],
+   "label": "Initial layer"
+  },
+  "thick_bridges": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Thick external bridges",
+   "category": "Quality"
+  },
+  "thick_internal_bridges": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": true,
+   "mode": "comAdvanced",
+   "label": "Thick internal bridges",
+   "category": "Quality"
+  },
+  "thumb0": {
+   "type": "strings",
+   "scope": [],
+   "default": [],
+   "mode": "comSimple",
+   "label": "small thumb"
+  },
+  "thumb1": {
+   "type": "strings",
+   "scope": [],
+   "default": [],
+   "mode": "comSimple",
+   "label": "big thumb"
+  },
+  "thumbnail_size": {
+   "type": "points",
+   "scope": [
+    "print"
+   ]
+  },
+  "thumbnails": {
+   "type": "string",
+   "scope": [
+    "print"
+   ],
+   "default": "48x48/PNG,300x300/PNG",
+   "mode": "comAdvanced",
+   "label": "G-code thumbnails"
+  },
+  "thumbnails_format": {
+   "type": "enum",
+   "scope": [],
+   "enum": [
+    "PNG",
+    "JPG",
+    "QOI",
+    "BTT_TFT",
+    "COLPIC"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Format of G-code thumbnails"
+  },
+  "time_cost": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "Time cost"
+  },
+  "time_lapse_gcode": {
+   "type": "string",
+   "scope": [
+    "print"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Timelapse G-code"
+  },
+  "timelapse_type": {
+   "type": "enum",
+   "scope": [
+    "print"
+   ],
+   "enum": [
+    "0",
+    "1"
+   ],
+   "default": null,
+   "mode": "comSimple",
+   "label": "Timelapse"
+  },
+  "timestamp": {
+   "type": "string",
+   "scope": [],
+   "label": "Timestamp"
+  },
+  "tool_change_temprature_wait": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": true,
+   "mode": "comAdvanced",
+   "label": "Wait for the temperature when changing tools"
+  },
+  "top_bottom_infill_wall_overlap": {
+   "type": "percent",
+   "scope": [
+    "region"
+   ],
+   "default": 25,
+   "mode": "comAdvanced",
+   "label": "Top/Bottom solid infill/wall overlap",
+   "category": "Strength"
+  },
+  "top_color_penetration_layers": {
+   "type": "int",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": 4,
+   "label": "Top paint penetration layers",
+   "category": "Strength"
+  },
+  "top_shell_layers": {
+   "type": "int",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": 4,
+   "label": "Top shell layers",
+   "category": "Strength"
+  },
+  "top_shell_thickness": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": 0.6,
+   "label": "Top shell thickness",
+   "category": "Strength"
+  },
+  "top_solid_infill_flow_ratio": {
+   "type": "float",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 2.0,
+   "default": 1,
+   "mode": "comAdvanced",
+   "label": "Top surface flow ratio",
+   "category": "Advanced"
+  },
+  "top_surface_acceleration": {
+   "type": "floats",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": [
+    "500."
+   ],
+   "mode": "comAdvanced",
+   "label": "Top surface"
+  },
+  "top_surface_density": {
+   "type": "percent",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "default": 100,
+   "label": "Top surface density",
+   "category": "Strength"
+  },
+  "top_surface_jerk": {
+   "type": "floats",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": [
+    "9."
+   ],
+   "mode": "comAdvanced",
+   "label": "Top surface"
+  },
+  "top_surface_line_width": {
+   "type": "float_or_percent",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 1000.0,
+   "default": "0",
+   "mode": "comAdvanced",
+   "label": "Top surface",
+   "category": "Quality"
+  },
+  "top_surface_pattern": {
+   "type": "enum",
+   "scope": [
+    "region"
+   ],
+   "enum": [
+    "monotonic",
+    "monotonicline",
+    "rectilinear",
+    "alignedrectilinear",
+    "concentric",
+    "hilbertcurve",
+    "archimedeanchords",
+    "octagramspiral"
+   ],
+   "default": null,
+   "label": "Top surface pattern",
+   "category": "Strength"
+  },
+  "top_surface_speed": {
+   "type": "floats",
+   "scope": [
+    "region"
+   ],
+   "min": 1.0,
+   "default": [
+    "100."
+   ],
+   "mode": "comAdvanced",
+   "label": "Top surface",
+   "category": "Speed"
+  },
+  "total_cost": {
+   "type": "float",
+   "scope": [],
+   "label": "Total cost"
+  },
+  "total_layer_count": {
+   "type": "int",
+   "scope": [],
+   "label": "Total layer count"
+  },
+  "total_toolchanges": {
+   "type": "int",
+   "scope": [],
+   "label": "Total tool changes"
+  },
+  "total_weight": {
+   "type": "float",
+   "scope": [],
+   "label": "Total weight"
+  },
+  "total_wipe_tower_cost": {
+   "type": "float",
+   "scope": [],
+   "label": "Total wipe tower cost"
+  },
+  "total_wipe_tower_filament": {
+   "type": "float",
+   "scope": [],
+   "label": "Wipe tower volume"
+  },
+  "travel_acceleration": {
+   "type": "floats",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": [
+    "10000."
+   ],
+   "mode": "comAdvanced",
+   "label": "Travel"
+  },
+  "travel_jerk": {
+   "type": "floats",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": [
+    "12."
+   ],
+   "mode": "comAdvanced",
+   "label": "Travel"
+  },
+  "travel_short_distance_acceleration": {
+   "type": "floats",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": [
+    "250."
+   ],
+   "mode": "comDevelop",
+   "label": "Short travel"
+  },
+  "travel_slope": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 1.0,
+   "max": 90.0,
+   "default": [
+    "3"
+   ],
+   "mode": "comAdvanced",
+   "label": "Traveling angle"
+  },
+  "travel_speed": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 1.0,
+   "default": [
+    "120."
+   ],
+   "mode": "comAdvanced",
+   "label": "Travel"
+  },
+  "travel_speed_z": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 0.0,
+   "mode": "comDevelop",
+   "label": "Z travel"
+  },
+  "tree_support_adaptive_layer_height": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": 1,
+   "label": "Adaptive layer height",
+   "category": "Quality"
+  },
+  "tree_support_angle_slow": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 10.0,
+   "max": 85.0,
+   "default": 25,
+   "mode": "comAdvanced",
+   "label": "Preferred Branch Angle",
+   "category": "Support"
+  },
+  "tree_support_auto_brim": {
+   "type": "bool",
+   "scope": [
+    "object"
+   ],
+   "default": 1,
+   "label": "Auto brim width",
+   "category": "Quality"
+  },
+  "tree_support_branch_angle": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "max": 60.0,
+   "default": 40.0,
+   "mode": "comAdvanced",
+   "label": "Tree support branch angle",
+   "category": "Support"
+  },
+  "tree_support_branch_angle_organic": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "max": 60.0,
+   "default": 40.0,
+   "mode": "comAdvanced",
+   "label": "Tree support branch angle",
+   "category": "Support"
+  },
+  "tree_support_branch_diameter": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 1.0,
+   "max": 10.0,
+   "default": 5.0,
+   "mode": "comAdvanced",
+   "label": "Tree support branch diameter",
+   "category": "Support"
+  },
+  "tree_support_branch_diameter_angle": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "max": 15.0,
+   "default": 5,
+   "mode": "comAdvanced",
+   "label": "Branch Diameter Angle",
+   "category": "Support"
+  },
+  "tree_support_branch_diameter_organic": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 1.0,
+   "max": 10.0,
+   "default": 2.0,
+   "mode": "comAdvanced",
+   "label": "Tree support branch diameter",
+   "category": "Support"
+  },
+  "tree_support_branch_distance": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 1.0,
+   "max": 10.0,
+   "default": 5.0,
+   "mode": "comAdvanced",
+   "label": "Tree support branch distance",
+   "category": "Support"
+  },
+  "tree_support_branch_distance_organic": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 1.0,
+   "max": 10.0,
+   "default": 1.0,
+   "mode": "comAdvanced",
+   "label": "Tree support branch distance",
+   "category": "Support"
+  },
+  "tree_support_brim_width": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": 3,
+   "label": "Tree support brim width",
+   "category": "Quality"
+  },
+  "tree_support_tip_diameter": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "default": 0.8,
+   "mode": "comAdvanced",
+   "label": "Tip Diameter",
+   "category": "Support"
+  },
+  "tree_support_top_rate": {
+   "type": "percent",
+   "scope": [
+    "object"
+   ],
+   "min": 5.0,
+   "default": 30,
+   "mode": "comAdvanced",
+   "label": "Branch Density",
+   "category": "Support"
+  },
+  "tree_support_transition_layers": {
+   "type": "int",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "max": 3.0,
+   "default": 2,
+   "mode": "comAdvanced",
+   "label": "Tree support transition layers",
+   "category": "Support"
+  },
+  "tree_support_wall_count": {
+   "type": "int",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "max": 2.0,
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "Support wall loops",
+   "category": "Support"
+  },
+  "tree_support_with_infill": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Tree support with infill",
+   "category": "Support"
+  },
+  "uptodate": {
+   "type": "bool",
+   "scope": [],
+   "default": false,
+   "label": "UpToDate"
+  },
+  "uptodate_filaments": {
+   "type": "strings",
+   "scope": [],
+   "default": null,
+   "label": "Load uptodate filament settings when using uptodate"
+  },
+  "uptodate_settings": {
+   "type": "strings",
+   "scope": [],
+   "default": null,
+   "label": "Load uptodate process/machine settings when using uptodate"
+  },
+  "upward_compatible_machine": {
+   "type": "strings",
+   "scope": [],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "upward compatible machine"
+  },
+  "use_firmware_retraction": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Use firmware retraction"
+  },
+  "use_relative_e_distances": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": true,
+   "mode": "comAdvanced",
+   "label": "Use relative E distances"
+  },
+  "used_filament": {
+   "type": "float",
+   "scope": [],
+   "label": "Used filament"
+  },
+  "wall_direction": {
+   "type": "enum",
+   "scope": [
+    "region"
+   ],
+   "enum": [
+    "auto",
+    "ccw",
+    "cw"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Wall loop direction",
+   "category": "Quality"
+  },
+  "wall_distribution_count": {
+   "type": "int",
+   "scope": [
+    "object"
+   ],
+   "min": 1.0,
+   "default": 1,
+   "mode": "comAdvanced",
+   "label": "Wall distribution count",
+   "category": "Quality"
+  },
+  "wall_filament": {
+   "type": "int",
+   "scope": [
+    "region"
+   ],
+   "min": 1.0,
+   "default": 1,
+   "mode": "comAdvanced",
+   "label": "Walls",
+   "category": "Extruders"
+  },
+  "wall_generator": {
+   "type": "enum",
+   "scope": [
+    "object"
+   ],
+   "enum": [
+    "classic",
+    "arachne"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Wall generator",
+   "category": "Quality"
+  },
+  "wall_infill_order": {
+   "type": "enum",
+   "scope": [
+    "region"
+   ]
+  },
+  "wall_loops": {
+   "type": "int",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "max": 1000.0,
+   "default": 2,
+   "label": "Wall loops",
+   "category": "Strength"
+  },
+  "wall_sequence": {
+   "type": "enum",
+   "scope": [
+    "region"
+   ],
+   "enum": [
+    "inner wall/outer wall",
+    "outer wall/inner wall",
+    "inner-outer-inner wall"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Walls printing order",
+   "category": "Quality"
+  },
+  "wall_transition_angle": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "min": 1.0,
+   "max": 59.0,
+   "default": 10.0,
+   "mode": "comAdvanced",
+   "label": "Wall transitioning threshold angle",
+   "category": "Quality"
+  },
+  "wall_transition_filter_deviation": {
+   "type": "percent",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": 25,
+   "mode": "comAdvanced",
+   "label": "Wall transitioning filter margin",
+   "category": "Quality"
+  },
+  "wall_transition_length": {
+   "type": "percent",
+   "scope": [
+    "object"
+   ],
+   "min": 0.0,
+   "default": 100,
+   "mode": "comAdvanced",
+   "label": "Wall transition length",
+   "category": "Quality"
+  },
+  "wipe": {
+   "type": "bools",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "Wipe while retracting"
+  },
+  "wipe_before_external_loop": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Wipe before external loop"
+  },
+  "wipe_distance": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": [
+    "1."
+   ],
+   "mode": "comAdvanced",
+   "label": "Wipe Distance"
+  },
+  "wipe_on_loops": {
+   "type": "bool",
+   "scope": [
+    "region"
+   ],
+   "default": false,
+   "mode": "comAdvanced",
+   "label": "Wipe on loops"
+  },
+  "wipe_speed": {
+   "type": "float_or_percent",
+   "scope": [
+    "region"
+   ],
+   "min": 0.0,
+   "default": "80%",
+   "mode": "comAdvanced",
+   "label": "Wipe speed"
+  },
+  "wipe_tower_bridging": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "default": 10.0,
+   "mode": "comAdvanced",
+   "label": "Maximal bridging distance"
+  },
+  "wipe_tower_cone_angle": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 90.0,
+   "default": 30.0,
+   "mode": "comAdvanced",
+   "label": "Stabilization cone apex angle"
+  },
+  "wipe_tower_extra_flow": {
+   "type": "percent",
+   "scope": [
+    "print"
+   ],
+   "min": 100.0,
+   "max": 300.0,
+   "default": 100.0,
+   "mode": "comAdvanced",
+   "label": "Extra flow for purging"
+  },
+  "wipe_tower_extra_rib_length": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "max": 300.0,
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "Extra rib length"
+  },
+  "wipe_tower_extra_spacing": {
+   "type": "percent",
+   "scope": [
+    "print"
+   ],
+   "min": 100.0,
+   "max": 300.0,
+   "default": 100.0,
+   "mode": "comAdvanced",
+   "label": "Wipe tower purge lines spacing"
+  },
+  "wipe_tower_filament": {
+   "type": "int",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "Wipe tower",
+   "category": "Extruders"
+  },
+  "wipe_tower_fillet_wall": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": true,
+   "mode": "comAdvanced",
+   "label": "Fillet wall"
+  },
+  "wipe_tower_max_purge_speed": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 10.0,
+   "default": 90.0,
+   "mode": "comAdvanced",
+   "label": "Max speed"
+  },
+  "wipe_tower_no_sparse_layers": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": false,
+   "mode": "comDevelop",
+   "label": "No sparse layers (beta)"
+  },
+  "wipe_tower_per_color_wipe": {
+   "type": "float",
+   "scope": [
+    "print"
+   ]
+  },
+  "wipe_tower_rib_width": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "default": 8,
+   "mode": "comAdvanced",
+   "label": "Rib width"
+  },
+  "wipe_tower_rotation_angle": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "default": 0.0,
+   "mode": "comAdvanced",
+   "label": "Wipe tower rotation angle"
+  },
+  "wipe_tower_wall_gap": {
+   "type": "bool",
+   "scope": [
+    "print"
+   ],
+   "default": true,
+   "mode": "comAdvanced",
+   "label": "Wall gap"
+  },
+  "wipe_tower_wall_type": {
+   "type": "enum",
+   "scope": [
+    "print"
+   ],
+   "enum": [
+    "rectangle",
+    "cone",
+    "rib"
+   ],
+   "default": null,
+   "mode": "comAdvanced",
+   "label": "Wall type"
+  },
+  "wipe_tower_x": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "15."
+   ],
+   "mode": "comDevelop",
+   "label": "Position X"
+  },
+  "wipe_tower_y": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "220."
+   ],
+   "mode": "comDevelop",
+   "label": "Position Y"
+  },
+  "wiping_volumes_extruders": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "70.",
+    "70.",
+    "70.",
+    "70.",
+    "70.",
+    "70.",
+    "70.",
+    "70.",
+    "70.",
+    "70."
+   ],
+   "label": "Purging volumes - load/unload volumes"
+  },
+  "xy_contour_compensation": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "X-Y contour compensation",
+   "category": "Quality"
+  },
+  "xy_hole_compensation": {
+   "type": "float",
+   "scope": [
+    "object"
+   ],
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "X-Y hole compensation",
+   "category": "Quality"
+  },
+  "year": {
+   "type": "int",
+   "scope": [],
+   "label": "Year"
+  },
+  "z_hop": {
+   "type": "floats",
+   "scope": [
+    "print"
+   ],
+   "min": 0.0,
+   "max": 5.0,
+   "default": [
+    "0.4"
+   ],
+   "mode": "comSimple",
+   "label": "Z-hop height"
+  },
+  "z_hop_types": {
+   "type": "enums",
+   "scope": [
+    "print"
+   ],
+   "enum": [
+    "Auto Lift",
+    "Normal Lift",
+    "Slope Lift",
+    "Spiral Lift"
+   ],
+   "default": [
+    "e",
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "Z-hop type"
+  },
+  "z_hop_when_prime": {
+   "type": "bools",
+   "scope": [
+    "print"
+   ],
+   "default": [
+    "e"
+   ],
+   "mode": "comAdvanced",
+   "label": "Z hop when moving to tower"
+  },
+  "z_offset": {
+   "type": "float",
+   "scope": [
+    "print"
+   ],
+   "default": 0,
+   "mode": "comAdvanced",
+   "label": "Z offset"
+  },
+  "zhop": {
+   "type": "float",
+   "scope": [],
+   "label": "Current Z-hop"
+  }
+ }
+}

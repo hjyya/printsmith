@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "printsmith": {
+      "command": "python",
+      "args": ["-m", "printsmith.mcp_server"],
+      "env": {
+        "PYTHONPATH": "/absolute/path/to/printsmith",
+        "PRINTSMITH_ORCA_EXE": "/absolute/path/to/snapmaker-orca.exe"
+      }
+    }
+  }
+}
