@@ -65,6 +65,15 @@ def run_model(name: str) -> None:
         check(f"{name}: filament_settings_id 与 filament_type 等长",
               len(ps.get("filament_settings_id") or []) == len(ps.get("filament_type") or []),
               f"{len(ps.get('filament_settings_id') or [])} vs {len(ps.get('filament_type') or [])}")
+        # The GUI keeps only keys listed here and reverts the rest to the system preset;
+        # the headless slice below cannot detect a missing entry, so assert it directly.
+        diff = ps.get("different_settings_to_system") or []
+        check(f"{name}: different_settings_to_system 长度 = 耗材数 + 2",
+              len(diff) == len(ps.get("filament_settings_id") or []) + 2, str(len(diff)))
+        listed = set(diff[0].split(";")) if diff and diff[0] else set()
+        if name == "cantilever":
+            check(f"{name}: enable_support 列入 different_settings_to_system",
+                  "enable_support" in listed, diff[0] if diff else "<missing>")
 
     proj = threemf.read_3mf(res.output)
     check(f"{name}: 回读对象数一致", len(proj.objects) == len(res.analyses),

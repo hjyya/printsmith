@@ -304,6 +304,8 @@ def assemble(
 
     settings = build_project_settings(base, plan, schema, machine_name=machine,
                                       process_name=process, filament_names=filaments)
+    settings["different_settings_to_system"] = system_diff(
+        settings, library, schema, machine=machine, process=process, filaments=filaments)
     proj.project_settings = settings
 
     apply_object_settings(proj, plan, schema)
@@ -316,6 +318,72 @@ def assemble(
     proj.metadata.setdefault("Application", "Snapmaker_Orca-2.4.2")
     proj.metadata.setdefault("Snapmaker_Orca:3mfVersion", "1")
     return proj
+
+
+_DIFF_IGNORE = {"version", "name", "from", "different_settings_to_system", "inherits_group"}
+
+
+def system_diff(
+    settings: Dict[str, Any],
+    library: PresetLibrary,
+    schema: ParamSchema,
+    *,
+    machine: str,
+    process: str,
+    filaments: List[str],
+) -> List[str]:
+    """Build Orca's ``different_settings_to_system`` for ``settings``.
+
+    The GUI does not load a project's flattened config as-is: it matches
+    ``print_settings_id`` / ``filament_settings_id`` / ``printer_settings_id`` to the
+    system presets of the same name and keeps only the keys this list names as
+    modified.  With the list empty or missing, every tuned value silently reverts to
+    the stock preset on open (e.g. supports switch back off).  The CLI slicer reads
+    the flattened config directly, which is why a headless test slice cannot see this.
+
+    Layout (as Orca writes it): ``[process, filament_0 .. filament_n-1, printer]``,
+    each entry a ``;``-joined, sorted key list.
+    """
+    stub = type("_EmptyPlan", (), {})()
+    stub.print_settings, stub.warnings = {}, []
+    stock_base = build_base_config(library, machine, process, filaments)
+    stock = build_project_settings(stock_base, stub, schema, machine_name=machine,
+                                   process_name=process, filament_names=filaments)
+
+    proc_keys = set(library.config(process))
+    mach_keys = set(library.config(machine))
+    fil_keys: set = set()
+    for name in filaments:
+        fil_keys |= set(library.config(name))
+
+    proc_diff: set = set()
+    mach_diff: set = set()
+    fil_diff: List[set] = [set() for _ in filaments]
+
+    for key, value in settings.items():
+        if key in _DIFF_IGNORE or key.endswith("_settings_id"):
+            continue
+        ref = stock.get(key)
+        if key in fil_keys:
+            vals = value if isinstance(value, list) else [value]
+            refs = ref if isinstance(ref, list) else [ref]
+            for i in range(len(filaments)):
+                v = vals[i] if i < len(vals) else vals[0] if vals else None
+                r = refs[i] if i < len(refs) else refs[0] if refs else None
+                if r is None or _norm_setting(v) != _norm_setting(r):
+                    fil_diff[i].add(key)
+            continue
+        if ref is not None and _norm_setting(value) == _norm_setting(ref):
+            continue
+        if key in proc_keys:
+            proc_diff.add(key)
+        elif key in mach_keys or is_machine_owned(key):
+            mach_diff.add(key)
+        else:
+            proc_diff.add(key)
+
+    join = lambda keys: ";".join(sorted(keys))
+    return [join(proc_diff)] + [join(d) for d in fil_diff] + [join(mach_diff)]
 
 
 def default_bed_type(base: Dict[str, Any]) -> str:
